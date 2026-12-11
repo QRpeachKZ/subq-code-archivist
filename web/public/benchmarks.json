@@ -1,0 +1,412 @@
+{
+  "benchmarks": [
+    {
+      "bm25_accuracy": 0.4,
+      "bm25_latency_ms": 1579.3,
+      "full_context_accuracy": 1.0,
+      "full_context_latency_ms": 1162.2,
+      "language": "Python",
+      "questions": 10,
+      "repo": "psf/black"
+    },
+    {
+      "bm25_accuracy": 0.4,
+      "bm25_latency_ms": 1536.5,
+      "full_context_accuracy": 0.9,
+      "full_context_latency_ms": 2134.1,
+      "language": "TypeScript",
+      "questions": 10,
+      "repo": "axios/axios"
+    },
+    {
+      "bm25_accuracy": 0.3,
+      "bm25_latency_ms": 1868.8,
+      "full_context_accuracy": 1.0,
+      "full_context_latency_ms": 12765.2,
+      "language": "Go",
+      "questions": 10,
+      "repo": "junegunn/fzf"
+    },
+    {
+      "bm25_accuracy": 0.2,
+      "bm25_latency_ms": 5252.3,
+      "full_context_accuracy": 0.8,
+      "full_context_latency_ms": 6287.8,
+      "language": "Rust",
+      "questions": 10,
+      "repo": "rust-bakery/nom"
+    },
+    {
+      "bm25_accuracy": 0.4,
+      "bm25_latency_ms": 1598.8,
+      "full_context_accuracy": 0.9,
+      "full_context_latency_ms": 1953.2,
+      "language": "Java",
+      "questions": 10,
+      "repo": "google/gson"
+    }
+  ],
+  "cache_block_tokens": 64,
+  "comment_stripping": [
+    {
+      "raw_tokens": 99823,
+      "repo": "psf/black",
+      "saved_pct": 11.39,
+      "saved_tokens": 11365,
+      "stripped_tokens": 88458
+    },
+    {
+      "raw_tokens": 30159,
+      "repo": "axios/axios",
+      "saved_pct": 22.0,
+      "saved_tokens": 6636,
+      "stripped_tokens": 23523
+    },
+    {
+      "raw_tokens": 160847,
+      "repo": "junegunn/fzf",
+      "saved_pct": 12.41,
+      "saved_tokens": 19959,
+      "stripped_tokens": 140888
+    },
+    {
+      "raw_tokens": 197830,
+      "repo": "rust-bakery/nom",
+      "saved_pct": 37.74,
+      "saved_tokens": 74658,
+      "stripped_tokens": 123172
+    },
+    {
+      "raw_tokens": 150123,
+      "repo": "google/gson",
+      "saved_pct": 49.45,
+      "saved_tokens": 74237,
+      "stripped_tokens": 75886
+    }
+  ],
+  "generated_at": "2026-12-11T22:36:30.248590Z",
+  "hypothesis": {
+    "accuracy_delta_points": 58.0,
+    "bm25_accuracy": 0.34,
+    "full_context_accuracy": 0.92,
+    "question": "Does full-context AST-stripped code on SubQ Savant 1.4 (4M context) outperform BM25-chunked CodeRAG on EvalPlus RepoQA — and can cache-hit-aware ordering + APPEND_DELTA keep multi-turn and multi-commit costs near cached rates?",
+    "runner_up": "BM25 Chunked RAG (top-5 x 512 tokens)",
+    "verdict": "Hypothesis confirmed on 50 real EvalPlus RepoQA tasks across Python, TypeScript, Go, Rust, and Java: Full-Context AST Archivist achieved 92.0% exact function accuracy vs 34.0% for BM25 Chunked RAG (+58.0 pp; BM25 file recall was 58.0%). Across the 50 live Savant 1.4 queries, stateful prefix caching achieved 96.6% cached tokens, and across 250 real git commits (5 repos x 50 commits) Dynamic Cache-Aware hit 91.4% vs 77.3% Alphabetical.",
+    "winner": "Full-Context AST Archivist (SubQ Savant 1.4)"
+  },
+  "is_sample": false,
+  "meta": {
+    "bm25_retrieval_recall": 0.58,
+    "dataset": "EvalPlus RepoQA (repoqa-2024-06-23) + 5-repo real git history",
+    "per_repo_cache": [
+      {
+        "cache_hit_pct": 99.75,
+        "cached_tokens": 967680,
+        "cost_usd": 0.010433,
+        "latency_ms_avg": 1162.2,
+        "prompt_tokens": 970095,
+        "repo": "psf/black",
+        "saved_usd": 0.087091,
+        "turns": 10
+      },
+      {
+        "cache_hit_pct": 99.06,
+        "cached_tokens": 276352,
+        "cost_usd": 0.003918,
+        "latency_ms_avg": 2134.1,
+        "prompt_tokens": 278984,
+        "repo": "axios/axios",
+        "saved_usd": 0.024872,
+        "turns": 10
+      },
+      {
+        "cache_hit_pct": 89.9,
+        "cached_tokens": 1388544,
+        "cost_usd": 0.029699,
+        "latency_ms_avg": 12765.2,
+        "prompt_tokens": 1544586,
+        "repo": "junegunn/fzf",
+        "saved_usd": 0.124969,
+        "turns": 10
+      },
+      {
+        "cache_hit_pct": 99.68,
+        "cached_tokens": 1336960,
+        "cost_usd": 0.014923,
+        "latency_ms_avg": 6287.8,
+        "prompt_tokens": 1341208,
+        "repo": "rust-bakery/nom",
+        "saved_usd": 0.120326,
+        "turns": 10
+      },
+      {
+        "cache_hit_pct": 99.72,
+        "cached_tokens": 839808,
+        "cost_usd": 0.009182,
+        "latency_ms_avg": 1953.2,
+        "prompt_tokens": 842206,
+        "repo": "google/gson",
+        "saved_usd": 0.075583,
+        "turns": 10
+      }
+    ]
+  },
+  "model": "subq-savant-1.4",
+  "simulation": {
+    "note": "Aggregated 250 real git commits (50 commits each across psf/black, psf/requests, axios/axios, junegunn/fzf, rust-bakery/nom) with 64-token KV prefix block math and horizon H=8.",
+    "per_repo": [
+      {
+        "commits": 50,
+        "policies": {
+          "alphabetical": {
+            "cache_hit_pct": 82.95,
+            "cost_usd": 2.2108,
+            "deltas": 0,
+            "miss_tokens": 14872914,
+            "reorders": 0
+          },
+          "dynamic_cache_aware": {
+            "cache_hit_pct": 94.46,
+            "cost_usd": 1.3311,
+            "deltas": 132,
+            "miss_tokens": 4919614,
+            "reorders": 0
+          },
+          "naive_recency_reorder": {
+            "cache_hit_pct": 89.51,
+            "cost_usd": 1.6959,
+            "deltas": 0,
+            "miss_tokens": 9151314,
+            "reorders": 39
+          },
+          "static_churn": {
+            "cache_hit_pct": 92.96,
+            "cost_usd": 1.4252,
+            "deltas": 0,
+            "miss_tokens": 6143186,
+            "reorders": 0
+          }
+        },
+        "repo": "psf/black"
+      },
+      {
+        "commits": 50,
+        "policies": {
+          "alphabetical": {
+            "cache_hit_pct": 64.85,
+            "cost_usd": 0.1751,
+            "deltas": 0,
+            "miss_tokens": 1477878,
+            "reorders": 0
+          },
+          "dynamic_cache_aware": {
+            "cache_hit_pct": 86.11,
+            "cost_usd": 0.0967,
+            "deltas": 22,
+            "miss_tokens": 596920,
+            "reorders": 0
+          },
+          "naive_recency_reorder": {
+            "cache_hit_pct": 75.06,
+            "cost_usd": 0.1364,
+            "deltas": 0,
+            "miss_tokens": 1048758,
+            "reorders": 19
+          },
+          "static_churn": {
+            "cache_hit_pct": 81.92,
+            "cost_usd": 0.1104,
+            "deltas": 0,
+            "miss_tokens": 760054,
+            "reorders": 0
+          }
+        },
+        "repo": "psf/requests"
+      },
+      {
+        "commits": 50,
+        "policies": {
+          "alphabetical": {
+            "cache_hit_pct": 69.82,
+            "cost_usd": 0.65,
+            "deltas": 0,
+            "miss_tokens": 5278681,
+            "reorders": 0
+          },
+          "dynamic_cache_aware": {
+            "cache_hit_pct": 89.6,
+            "cost_usd": 0.3419,
+            "deltas": 58,
+            "miss_tokens": 1836774,
+            "reorders": 0
+          },
+          "naive_recency_reorder": {
+            "cache_hit_pct": 72.42,
+            "cost_usd": 0.609,
+            "deltas": 0,
+            "miss_tokens": 4823257,
+            "reorders": 17
+          },
+          "static_churn": {
+            "cache_hit_pct": 85.15,
+            "cost_usd": 0.4087,
+            "deltas": 0,
+            "miss_tokens": 2597529,
+            "reorders": 0
+          }
+        },
+        "repo": "axios/axios"
+      },
+      {
+        "commits": 50,
+        "policies": {
+          "alphabetical": {
+            "cache_hit_pct": 62.56,
+            "cost_usd": 0.7843,
+            "deltas": 0,
+            "miss_tokens": 6719881,
+            "reorders": 0
+          },
+          "dynamic_cache_aware": {
+            "cache_hit_pct": 80.8,
+            "cost_usd": 0.4996,
+            "deltas": 46,
+            "miss_tokens": 3516224,
+            "reorders": 0
+          },
+          "naive_recency_reorder": {
+            "cache_hit_pct": 63.95,
+            "cost_usd": 0.7618,
+            "deltas": 0,
+            "miss_tokens": 6470217,
+            "reorders": 28
+          },
+          "static_churn": {
+            "cache_hit_pct": 70.1,
+            "cost_usd": 0.6625,
+            "deltas": 0,
+            "miss_tokens": 5366473,
+            "reorders": 0
+          }
+        },
+        "repo": "junegunn/fzf"
+      },
+      {
+        "commits": 50,
+        "policies": {
+          "alphabetical": {
+            "cache_hit_pct": 71.41,
+            "cost_usd": 0.2869,
+            "deltas": 0,
+            "miss_tokens": 2295732,
+            "reorders": 0
+          },
+          "dynamic_cache_aware": {
+            "cache_hit_pct": 88.01,
+            "cost_usd": 0.172,
+            "deltas": 41,
+            "miss_tokens": 992337,
+            "reorders": 0
+          },
+          "naive_recency_reorder": {
+            "cache_hit_pct": 68.88,
+            "cost_usd": 0.3053,
+            "deltas": 0,
+            "miss_tokens": 2499572,
+            "reorders": 27
+          },
+          "static_churn": {
+            "cache_hit_pct": 84.73,
+            "cost_usd": 0.1907,
+            "deltas": 0,
+            "miss_tokens": 1226228,
+            "reorders": 0
+          }
+        },
+        "repo": "rust-bakery/nom"
+      }
+    ],
+    "policies": [
+      {
+        "cumulative_hit_pct": 77.28,
+        "policy": "Alphabetical",
+        "saved_usd": 9.3834,
+        "total_cost_usd": 4.1071,
+        "total_miss_tokens": 30645086
+      },
+      {
+        "cumulative_hit_pct": 82.21,
+        "policy": "Naive Recency Reorder",
+        "saved_usd": 9.982,
+        "total_cost_usd": 3.5084,
+        "total_miss_tokens": 23993118
+      },
+      {
+        "cumulative_hit_pct": 88.07,
+        "policy": "Static Churn Order",
+        "saved_usd": 10.693,
+        "total_cost_usd": 2.7975,
+        "total_miss_tokens": 16093470
+      },
+      {
+        "cumulative_hit_pct": 91.37,
+        "policy": "Dynamic Cache-Aware",
+        "saved_usd": 11.296,
+        "total_cost_usd": 2.4413,
+        "total_miss_tokens": 11861869
+      }
+    ]
+  },
+  "subq_telemetry": [
+    {
+      "cache_hit_pct": 0.0,
+      "cached_tokens": 0,
+      "cost_usd": 0.009152,
+      "label": "Turn 1 — cold FULL_SEND (psf/requests)",
+      "latency_ms_avg": 2089.6,
+      "prompt_tokens": 91226,
+      "saved_usd": 0.0,
+      "turns": 1
+    },
+    {
+      "cache_hit_pct": 99.96,
+      "cached_tokens": 91264,
+      "cost_usd": 0.000934,
+      "label": "Turn 2 — unchanged prefix (previous_response_id)",
+      "latency_ms_avg": 694.3,
+      "prompt_tokens": 91298,
+      "saved_usd": 0.008214,
+      "turns": 1
+    },
+    {
+      "cache_hit_pct": 99.85,
+      "cached_tokens": 91264,
+      "cost_usd": 0.000941,
+      "label": "Turn 3 — edit via APPEND_DELTA (base frozen)",
+      "latency_ms_avg": 728.7,
+      "prompt_tokens": 91405,
+      "saved_usd": 0.008214,
+      "turns": 1
+    },
+    {
+      "cache_hit_pct": 0.0,
+      "cached_tokens": 0,
+      "cost_usd": 0.009339,
+      "label": "Turn 4 — HEAD file edited in-place (prefix broken)",
+      "latency_ms_avg": 8124.0,
+      "prompt_tokens": 91173,
+      "saved_usd": 0.0,
+      "turns": 1
+    },
+    {
+      "cache_hit_pct": 96.63,
+      "cached_tokens": 4809344,
+      "cost_usd": 0.068155,
+      "label": "RepoQA 5-repo / 50-turn AST sessions (aggregated)",
+      "latency_ms_avg": 4860.5,
+      "prompt_tokens": 4977079,
+      "saved_usd": 0.432841,
+      "turns": 50
+    }
+  ]
+}
