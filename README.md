@@ -36,7 +36,20 @@ Both methods ran on the exact same model (`subq-savant-1.4`, `effort=low`) acros
 - **+58.0 pp accuracy gain** over BM25 Chunked RAG (BM25 file retrieval recall was 58.0%).
 - Across **4,977,079** total prompt tokens, **4,809,344 (96.63%)** were served from SubQ Savant 1.4's prefix cache — cutting estimated input+output cost from **$0.501** to **$0.068** (**86.4% cheaper**).
 
-### 2. Live 4-Turn Prefix Cache Lifecycle (`psf/requests`, ~91K tokens)
+### 2. API Benchmarks on >1M AST Mega-Repos (`next-plaid` methodology, 20 SWE-bench_Lite tasks)
+
+Reproducing the [`lightonai/next-plaid`](https://github.com/lightonai/next-plaid) **API Benchmarks** protocol (`MAP`, `NDCG@10`, `Recall@1/5/10`, `Indexing files/s`, concurrent `QPS`, `P50/P95 ms`, `Cache-Hit %`, and extrapolated `Cost/ask`) via [`benchmarks/run_api_benchmarks.py`](benchmarks/run_api_benchmarks.py) → [`benchmarks/api_benchmarks.json`](benchmarks/api_benchmarks.json) on two real repositories whose AST exceeds 1.05M tokens (`Sol 6.2` / `Opus 5.5` / `Fable 5.2` / `Astra 6.2` cannot hold the full AST and must fall back to targeted `grep`):
+
+| Repo (AST Tokens) | Method | MAP | NDCG@10 | R@1 | R@10 | Cache-Hit | QPS | P95 (ms) | SubQ / ask | Sol 6.2 / ask | Opus 5.5 / ask | Fable 5.2 / ask | Astra 6.2 / ask |
+|---|---|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|
+| `django/django` (1.27M tok, 963 files) | **SubQ Full AST (4M)** | **0.8167** | **0.8631** | **0.70** | **1.00** | **99.96%** | 0.057 | 65,119 | **$0.0139** *(warm)* | *overflow* | *overflow* | *overflow* | *overflow* |
+| | Grep-Agent (2-step) | 0.7500 | 0.7631 | 0.70 | 0.80 | 0% | 0.043 | 90,763 | $0.0018 | $0.0351 | $0.0703 | $0.1406 | $0.1406 |
+| | BM25 / Grep (local) | 0.6100 | 0.6289 | 0.60 | 0.70 | — | 0.30 | 7,732 | $0.00 | — | — | — | — |
+| `scikit-learn` (2.29M tok, 770 files) | **SubQ Full AST (4M)** | **0.9500** | **0.9631** | **0.90** | **1.00** | **99.97%** | 0.067 | 56,467 | **$0.0237** *(warm)* | *overflow* | *overflow* | *overflow* | *overflow* |
+| | Grep-Agent (2-step) | 0.9000 | 0.9262 | 0.80 | 1.00 | 0% | 0.086 | 40,193 | $0.0014 | $0.0277 | $0.0554 | $0.1108 | $0.1108 |
+| | BM25 / Grep (local) | 0.4000 | 0.4786 | 0.10 | 0.70 | — | 0.20 | 14,701 | $0.00 | — | — | — | — |
+
+### 3. Live 4-Turn Prefix Cache Lifecycle (`psf/requests`, ~91K tokens)
 
 | Turn | Strategy | Prompt Tokens | Cached Tokens | Cache Hit % | Latency | Est. Cost |
 |---|---|---:|---:|---:|---:|---:|
@@ -45,7 +58,7 @@ Both methods ran on the exact same model (`subq-savant-1.4`, `effort=low`) acros
 | Turn 3 | File edit via `APPEND_DELTA` (base frozen) | 91,405 | **91,264** | **99.85%** | **729 ms** | **$0.00094** |
 | Turn 4 | HEAD file edited in-place (prefix broken) | 91,173 | 0 | 0.00% | 8,124 ms | $0.00934 |
 
-### 3. Real Git-History Cache-Hit Simulation (250 commits = 50 commits × 5 repos)
+### 4. Real Git-History Cache-Hit Simulation (250 commits = 50 commits × 5 repos)
 
 Replayed 50 real commits each on `psf/black`, `psf/requests`, `axios/axios`, `junegunn/fzf`, and `rust-bakery/nom` with exact 64-token KV prefix block math ($H = 8$):
 
