@@ -62,23 +62,13 @@ LOCKFILE_NAMES = {
     "Pipfile.lock",
     "go.sum",
 }
+# Only infrastructure directories are pruned unconditionally. Everything else
+# (node_modules, target, build, vendor, ...) is governed by the repository's own
+# .gitignore - a generic name-based rule silently drops legitimate source trees
+# such as Go's internal/target or Rust crates named build.
 EXCLUDED_DIR_NAMES = {
     ".git",
     ".archivist",
-    "node_modules",
-    ".venv",
-    "venv",
-    "env",
-    "dist",
-    "build",
-    "__pycache__",
-    "target",
-    "vendor",
-    ".pytest_cache",
-    ".mypy_cache",
-    ".ruff_cache",
-    ".idea",
-    ".vscode",
 }
 BINARY_EXTENSIONS = {
     ".png", ".jpg", ".jpeg", ".gif", ".webp", ".ico", ".pdf", ".zip", ".gz", ".tar",
@@ -213,7 +203,8 @@ def discover_source_files(repo_path: str | Path, respect_gitignore: bool = True)
 
     Root and nested ``.gitignore`` files are interpreted relative to the directory
     containing them, with later/nested negative patterns able to override earlier
-    matches. Built-in dependency/build/cache directories are always pruned.
+    matches. Only ``.git`` and ``.archivist`` are pruned unconditionally; every
+    other directory follows the repository's ignore rules.
     """
 
     root = Path(repo_path).resolve()

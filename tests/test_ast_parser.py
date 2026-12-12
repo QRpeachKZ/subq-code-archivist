@@ -56,12 +56,15 @@ def test_strict_file_type_exclusions():
     assert not is_source_file("uv.lock")
     assert not is_source_file("image.png")
     assert not is_source_file("bundle.min.js")
-    assert not is_source_file("node_modules/pkg/index.js")
-    assert not is_source_file(".venv/lib/python.py")
+    # Path eligibility is about source-code type only; dependency/build
+    # directories are governed by .gitignore, not by name (see discovery test).
+    assert is_source_file("node_modules/pkg/index.js")
+    assert is_source_file(".venv/lib/python.py")
+    assert not is_source_file(".git/config.py")
 
 
-def test_discovery_respects_gitignore_and_excluded_dirs(tmp_path: Path):
-    (tmp_path / ".gitignore").write_text("ignored.py\nsecret_dir/\n", encoding="utf-8")
+def test_discovery_respects_gitignore(tmp_path: Path):
+    (tmp_path / ".gitignore").write_text("ignored.py\nsecret_dir/\nnode_modules/\n", encoding="utf-8")
     (tmp_path / "kept.py").write_text("print('ok')\n", encoding="utf-8")
     (tmp_path / "ignored.py").write_text("print('no')\n", encoding="utf-8")
     (tmp_path / "secret_dir").mkdir()
@@ -70,6 +73,16 @@ def test_discovery_respects_gitignore_and_excluded_dirs(tmp_path: Path):
     (tmp_path / "node_modules" / "x.js").write_text("console.log('no')\n", encoding="utf-8")
     found = [path.relative_to(tmp_path).as_posix() for path in discover_source_files(tmp_path)]
     assert found == ["kept.py"]
+
+
+def test_discovery_only_prunes_infrastructure_dirs(tmp_path: Path):
+    """A source tree named ``target`` (Go's internal/target) must survive."""
+    (tmp_path / "target").mkdir()
+    (tmp_path / "target" / "queue.go").write_text("package queue\n", encoding="utf-8")
+    (tmp_path / ".git").mkdir()
+    (tmp_path / ".git" / "hook.py").write_text("print('no')\n", encoding="utf-8")
+    found = [path.relative_to(tmp_path).as_posix() for path in discover_source_files(tmp_path)]
+    assert found == ["target/queue.go"]
 
 
 def test_symbol_extraction_python_and_typescript():
