@@ -5,6 +5,7 @@ from __future__ import annotations
 import json
 import subprocess
 import sys
+from datetime import datetime, timezone
 from pathlib import Path
 from typing import Literal
 
@@ -179,16 +180,171 @@ def _read_diff_text(root: Path, include_diff: bool, diff_file: Path | None) -> s
     return "\n\n".join(parts)
 
 
+def _read_draft_text(draft_file: Path | None) -> str:
+    """Load an agent's draft answer from a file path (or '-' for stdin) for full-AST gap auditing."""
+    if draft_file is None:
+        return ""
+    if str(draft_file) == "-":
+        return sys.stdin.read().strip()
+    return draft_file.read_text(encoding="utf-8", errors="replace").strip()
+
+
+def _format_mode_question(
+    question: str,
+    mode: Literal["answer", "map", "audit"],
+    diff_text: str,
+    draft_text: str,
+) -> str:
+    """Apply tight, agent-optimized formatting instructions so replies never exceed 8K tool caps."""
+    if mode == "map":
+        return (
+            "MODE: FULL-AST SYMBOL & CALL-PATH MAP (for a coding agent that will open local files next).\n"
+            "Rules: Plain text only (no markdown tables, no long prose essays, no full code blocks). "
+            "HARD LIMIT: <= 450 words (< 3,500 chars) so output is never truncated.\n"
+            "Output these exact 4 compact sections:\n"
+            "1. FILES & SYMBOLS: bullet list of `path:SymbolName` -> 1-line role (cover EVERY relevant file across the repo).\n"
+            "2. CALL PATH: concise `A -> B -> C` execution/dataflow chain.\n"
+            "3. KEY CONSTANTS & DEFAULTS: exact literals, flags, fields, encoding/wire keys, counts seen in code.\n"
+            "4. EDGE CASES & TRAPS: non-obvious branches, warnings/log strings, fallback paths, platform quirks, sibling callers.\n\n"
+            f"Target task/question:\n{question}"
+        )
+    if mode == "audit":
+        artifact_block = ""
+        if diff_text:
+            artifact_block += (
+                "\n\n=== PROPOSED GIT DIFF ===\n"
+                f"{diff_text}\n"
+                "=== END PROPOSED GIT DIFF ==="
+            )
+        if draft_text:
+            artifact_block += (
+                "\n\n=== AGENT DRAFT ANSWER ===\n"
+                f"{draft_text}\n"
+                "=== END AGENT DRAFT ANSWER ==="
+            )
+        return (
+            "MODE: FULL-AST GAP & ACCURACY AUDIT.\n"
+            "Compare the agent's draft/diff below against the ENTIRE repository AST.\n"
+            "Rules: Plain text only, surgical, HARD LIMIT <= 450 words (< 3,500 chars). Do NOT rewrite or summarize what is already right.\n"
+            "Output ONLY:\n"
+            "- MISSING: concrete facts, branches, warning/error strings, wire/encoding details, callers, defaults, or edge cases in the AST that the draft/diff omitted (each with exact `path:symbol`).\n"
+            "- INCORRECT: any wrong constant, symbol, default, or control-flow claim contradicted by the AST (with exact `path:symbol`).\n"
+            "- If nothing is missing or wrong, reply `PASS` + 1 sentence.\n\n"
+            f"Original question/task:\n{question}{artifact_block}"
+        )
+    if diff_text:
+        return (
+            f"{question}\n\n"
+            "Review instructions: Be concise and surgical (under 350 words, plain text, no markdown tables). "
+            "Report ONLY concrete bugs, edge cases, regressions, or missed call sites with exact `path:symbol` citations. "
+            "If the diff is sound, reply `PASS` plus a 2-sentence confirmation.\n\n"
+            "=== PROPOSED GIT DIFF FOR CODE REVIEW ===\n"
+            f"{diff_text}\n"
+            "=== END PROPOSED GIT DIFF ==="
+        )
+    return question
+
+
+@app.command("warm")
+def warm_command(
+    path: Path = typer.Argument(Path("."), help="Repository path to keep warm."),
+    model: str = typer.Option(DEFAULT_MODEL, "--model", help="SubQ model."),
+    force: bool = typer.Option(False, "--force", help="Force a fresh cold base warm even if a session exists."),
+    strip_docstrings: bool = typer.Option(False, "--strip-docstrings", help="Also strip Python docstrings."),
+    max_tokens: int = typer.Option(DEFAULT_SOFT_BUDGET, "--max-tokens", help="Soft context token budget."),
+    json_output: bool = typer.Option(False, "--json", help="Emit machine-readable JSON."),
+) -> None:
+    """Sync the index and warm/keepalive the pinned SubQ KV prefix session."""
+    root = path.resolve()
+    previous_state = load_index(root)
+    state, diff = _sync(root, strip_docstrings, max_tokens)
+    new_slots = materialize_file_slots(state, root)
+    base_rid = None if force else (
+        (previous_state.session.base_response_id or previous_state.session.last_response_id)
+        if previous_state and previous_state.session.endpoint == "responses" and not diff.changed
+        else None
+    )
+    with SubQClient(model=model) as client:
+        if base_rid:
+            try:
+                response = client.create_response(
+                    "Keepalive: reply READY.",
+                    effort="low",
+                    use_session=True,
+                    previous_response_id=base_rid,
+                )
+                hit_pct = cache_hit_rate(response.input_tokens or response.prompt_tokens, response.cached_tokens) * 100.0
+                if hit_pct >= 50.0:
+                    state.session.last_warm_at = datetime.now(timezone.utc).isoformat()
+                    save_index(state, root)
+                    out = {
+                        "action": "keepalive",
+                        "base_response_id": base_rid,
+                        "prompt_tokens": response.input_tokens,
+                        "cached_tokens": response.cached_tokens,
+                        "cache_hit_pct": hit_pct,
+                        "latency_ms": response.latency_ms,
+                        "cost_usd": response.cost_usd,
+                    }
+                    if json_output:
+                        _echo_json(out)
+                    else:
+                        sys.stdout.write(f"READY keepalive base={base_rid} hit={hit_pct:.2f}% lat={response.latency_ms:.0f}ms\n")
+                    return
+            except SubQAPIError:
+                pass
+        order = ideal_static_order(new_slots)
+        context = build_context_payload(new_slots, order, max_tokens=max_tokens)
+        prompt = _question_prompt(context, "Confirm repository index is loaded. Reply READY.")
+        response = client.create_response(prompt, effort="low", use_session=False)
+        state.session.endpoint = "responses"
+        state.session.last_response_id = response.response_id
+        state.session.base_response_id = response.response_id
+        state.session.conversation_id = response.conversation_id
+        state.session.last_warm_at = datetime.now(timezone.utc).isoformat()
+        state.session.turn_count = max(1, state.session.turn_count + 1)
+        state.session.base_sent_hash = layout_hash(order, new_slots)
+        state.session.base_ordered_paths = list(order)
+        state.session.base_file_hashes = {p: new_slots[p].code_sha256 for p in order if p in new_slots}
+        state.session.base_file_languages = {p: new_slots[p].language for p in order if p in new_slots}
+        state.ordered_paths = list(order)
+        state.delta_queue = []
+        save_index(state, root)
+        hit_pct = cache_hit_rate(response.input_tokens or response.prompt_tokens, response.cached_tokens) * 100.0
+        out = {
+            "action": "cold_warm",
+            "base_response_id": response.response_id,
+            "prompt_tokens": response.input_tokens,
+            "cached_tokens": response.cached_tokens,
+            "cache_hit_pct": hit_pct,
+            "latency_ms": response.latency_ms,
+            "cost_usd": response.cost_usd,
+        }
+        if json_output:
+            _echo_json(out)
+        else:
+            sys.stdout.write(f"READY cold_warm base={response.response_id} tokens={response.input_tokens} lat={response.latency_ms:.0f}ms\n")
+
+
 @app.command("ask")
 def ask_command(
     question: str = typer.Argument(..., help="Question to ask about the repository."),
     repo: Path = typer.Option(Path("."), "--repo", help="Repository path."),
     endpoint: Literal["responses", "chat"] = typer.Option("responses", "--endpoint", help="SubQ endpoint family."),
     effort: Literal["low", "high", "max"] = typer.Option("low", "--effort", help="Reasoning effort."),
+    mode: Literal["answer", "map", "audit"] = typer.Option(
+        "answer",
+        "--mode",
+        help="Response shape: 'map' (compact <=450w symbol/call-path map), 'audit' (gap/error check of --draft or --diff), or 'answer'.",
+    ),
     strategy: Literal["auto", "keep", "delta", "reorder"] = typer.Option("auto", "--strategy", help="Context layout strategy."),
     model: str = typer.Option(DEFAULT_MODEL, "--model", help="SubQ model."),
     diff: bool = typer.Option(False, "--diff", help="Attach current `git diff` from --repo for full-AST code review."),
     diff_file: Path | None = typer.Option(None, "--diff-file", help="Attach a diff from file path (or '-' for stdin) for code review."),
+    draft: Path | None = typer.Option(None, "--draft", help="Attach an agent draft answer from file path (or '-' for stdin) for --mode audit."),
+    chain: bool = typer.Option(False, "--chain", help="Chain onto previous answer turn instead of forking cleanly from base_response_id."),
+    raw: bool = typer.Option(False, "--raw", help="Emit plain unwrapped text (auto-enabled when stdout is piped/non-TTY)."),
+    max_output_tokens: int | None = typer.Option(None, "--max-output-tokens", help="Optional output token cap (SubQ requires omitted or >=16384)."),
     json_output: bool = typer.Option(False, "--json", help="Emit machine-readable JSON."),
     dry_run: bool = typer.Option(False, "--dry-run", help="Sync and score context without calling the API."),
     strip_docstrings: bool = typer.Option(False, "--strip-docstrings", help="Also strip Python docstrings."),
@@ -198,17 +354,10 @@ def ask_command(
 
     root = repo.resolve()
     diff_text = _read_diff_text(root, diff, diff_file)
-    effective_question = question
-    if diff_text:
-        effective_question = (
-            f"{question}\n\n"
-            "Review instructions: Be concise and surgical (under 350 words). "
-            "Report ONLY concrete bugs, edge cases, regressions, or missed call sites with exact `path:symbol` citations. "
-            "If the diff is sound, reply `PASS` plus a 2-sentence confirmation.\n\n"
-            "=== PROPOSED GIT DIFF FOR CODE REVIEW ===\n"
-            f"{diff_text}\n"
-            "=== END PROPOSED GIT DIFF ==="
-        )
+    draft_text = _read_draft_text(draft)
+    effective_mode: Literal["answer", "map", "audit"] = "audit" if (draft_text and mode == "answer") else mode
+    effective_question = _format_mode_question(question, effective_mode, diff_text, draft_text)
+    effective_max_out = max_output_tokens
     previous_state = load_index(root)
     # An index alone is not a sent model context: first-use must pay for the full
     # prompt rather than incorrectly classifying it as NO_CHANGE cache reuse.
@@ -305,8 +454,13 @@ def ask_command(
     if not dry_run:
         try:
             with SubQClient(model=model) as client:
-                if use_session and state.session.last_response_id:
-                    client.last_response_id = state.session.last_response_id
+                parent_response_id = state.session.last_response_id
+                if use_session and decision.strategy == "NO_CHANGE" and not chain:
+                    # Fork cleanly from the pinned base AST prefix to keep ~100% KV
+                    # cache hit while preventing prior Q&A essays from bloating context.
+                    parent_response_id = state.session.base_response_id or state.session.last_response_id
+                if use_session and parent_response_id:
+                    client.last_response_id = parent_response_id
                     client.conversation_id = state.session.conversation_id
                 try:
                     if endpoint == "responses":
@@ -315,12 +469,23 @@ def ask_command(
                                 prompt,
                                 effort=effort,
                                 use_session=True,
-                                previous_response_id=state.session.last_response_id,
+                                previous_response_id=parent_response_id,
+                                max_output_tokens=effective_max_out,
                             )
                         else:
-                            response = client.create_response(prompt, effort=effort, use_session=False)
+                            response = client.create_response(
+                                prompt,
+                                effort=effort,
+                                use_session=False,
+                                max_output_tokens=effective_max_out,
+                            )
                     else:
-                        response = client.create_chat_completion([{"role": "user", "content": prompt}], effort=effort)
+                        chat_extra = {"max_tokens": effective_max_out} if effective_max_out is not None else None
+                        response = client.create_chat_completion(
+                            [{"role": "user", "content": prompt}],
+                            effort=effort,
+                            extra=chat_extra,
+                        )
                 except SubQAPIError as exc:
                     # Stateful response ids can expire or become invalid when a
                     # conversation is evicted server-side. Clear the poisoned local
@@ -330,6 +495,7 @@ def ask_command(
                         raise
                     client.reset_session()
                     state.session.last_response_id = None
+                    state.session.base_response_id = None
                     state.session.conversation_id = None
                     state.session.turn_count = 0
                     state.session.base_sent_hash = None
@@ -340,17 +506,17 @@ def ask_command(
                     save_index(state, root)
                     if not json_output:
                         err_console.print("[yellow]stale SubQ session detected; retrying once with a compacted full prompt[/yellow]")
-                    # The recovery prompt is not merely the delta overlay replayed
-                    # after a frozen base: it compacts the current working tree into
-                    # one self-contained cold-to-hot base. Consequently the new
-                    # session starts with an empty delta queue and cannot re-poison
-                    # itself with references to the expired conversation.
                     recovery_order = ideal_static_order(new_slots)
                     recovery_context = build_context_payload(new_slots, recovery_order, max_tokens=max_tokens)
                     recovery_prompt = _question_prompt(recovery_context, effective_question)
                     prompt = recovery_prompt
                     use_session = False
-                    response = client.create_response(recovery_prompt, effort=effort, use_session=False)
+                    response = client.create_response(
+                        recovery_prompt,
+                        effort=effort,
+                        use_session=False,
+                        max_output_tokens=effective_max_out,
+                    )
                     sent_payload_slots = new_slots
                     sent_ordered_paths = list(recovery_order)
                     sent_delta_entries = []
@@ -398,12 +564,18 @@ def ask_command(
     if not dry_run and error is None:
         if response.response_id:
             state.session.last_response_id = response.response_id
+            # Pin base_response_id on cold base sends or APPEND_DELTA updates;
+            # keep it pinned on stateless NO_CHANGE forks so answers never pile up.
+            if not use_session or decision.strategy == "APPEND_DELTA" or not state.session.base_response_id:
+                state.session.base_response_id = response.response_id
         elif not use_session:
             state.session.last_response_id = None
+            state.session.base_response_id = None
         if response.conversation_id:
             state.session.conversation_id = response.conversation_id
         elif not use_session:
             state.session.conversation_id = None
+        state.session.last_warm_at = datetime.now(timezone.utc).isoformat()
         state.session.endpoint = endpoint
         state.session.turn_count += 1
         state.session.base_sent_hash = layout_hash(sent_ordered_paths, sent_payload_slots)
@@ -450,6 +622,22 @@ def ask_command(
 
     if json_output:
         _echo_json(result)
+    elif raw or not sys.stdout.isatty():
+        # Plain unwrapped output for coding agents & pipes (prevents 80-col Rich wrapping
+        # and keeps paths/symbols clean inside 8K tool stdout limits).
+        if response.text:
+            sys.stdout.write(response.text.rstrip() + "\n")
+        elif dry_run:
+            sys.stdout.write("Dry run: context prepared; no API request sent.\n")
+        sys.stdout.write(
+            "\ntelemetry "
+            f"mode={effective_mode} strategy={decision.strategy} changed_files={metric.changed_files} "
+            f"prompt_tokens={input_tokens} cached_tokens={response.cached_tokens} "
+            f"cache_hit_pct={hit_pct:.2f}% predicted_hit_pct={metric.predicted_hit_pct:.2f}% "
+            f"reasoning_tokens={response.reasoning_tokens} latency_ms={response.latency_ms:.1f} "
+            f"cost_usd={cost:.6f} saved_usd={saved:.6f}\n"
+        )
+        sys.stdout.flush()
     else:
         if response.text:
             console.print(response.text, markup=False)
@@ -457,7 +645,7 @@ def ask_command(
             console.print("[yellow]Dry run:[/yellow] context prepared; no API request sent.")
         console.print(
             "\n[dim]telemetry[/dim] "
-            f"strategy={decision.strategy} changed_files={metric.changed_files} "
+            f"mode={effective_mode} strategy={decision.strategy} changed_files={metric.changed_files} "
             f"prompt_tokens={input_tokens} cached_tokens={response.cached_tokens} "
             f"cache_hit_pct={hit_pct:.2f}% predicted_hit_pct={metric.predicted_hit_pct:.2f}% "
             f"reasoning_tokens={response.reasoning_tokens} latency_ms={response.latency_ms:.1f} "

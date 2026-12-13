@@ -72,6 +72,8 @@ class SessionState(BaseModel):
     endpoint: EndpointName = "responses"
     conversation_id: str | None = None
     last_response_id: str | None = None
+    base_response_id: str | None = None
+    last_warm_at: str | None = None
     base_sent_hash: str | None = None
     base_ordered_paths: list[str] = Field(default_factory=list)
     base_file_hashes: dict[str, str] = Field(default_factory=dict)

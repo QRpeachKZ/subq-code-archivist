@@ -1,0 +1,978 @@
+{
+  "generated_at": "2026-12-13T12:06:56.801760Z",
+  "summary": {
+    "completed": 6,
+    "arm_a_resolved": 2,
+    "arm_b_v1_resolved": 0,
+    "arm_b_v2_resolved": 2,
+    "arm_a_rubrics": "48/60",
+    "arm_b_v1_rubrics": "48/60",
+    "arm_b_v2_rubrics": "51/60",
+    "avg_time_arm_a_s": 1470.6,
+    "avg_time_arm_b_v1_s": 1446.7,
+    "avg_time_arm_b_v2_s": 2557.0,
+    "v2_total_calls": 10,
+    "v2_truncated_calls": 0,
+    "v2_cache_hit_pct": 59.17,
+    "v2_avg_call_latency_s": 170.9,
+    "v2_total_cost_usd": 0.91708
+  },
+  "tasks": [
+    {
+      "task_id": "6905333b74f22949d97ba9c2",
+      "repo": "secdev/scapy",
+      "label": "#1",
+      "category": "Code Onboarding",
+      "rubric_count": 12,
+      "baseline_arm_a": {
+        "rubrics_passed": 6,
+        "resolved": false,
+        "elapsed_s": 874.25,
+        "answer_len": 16302
+      },
+      "old_arm_b_v1": {
+        "rubrics_passed": 8,
+        "resolved": false,
+        "elapsed_s": 680.0,
+        "answer_len": 11677
+      },
+      "new_arm_b_v2": {
+        "thread_id": "mcp:2a84ecc7-346d-4e1c-bb4f-c6e947aefb21",
+        "elapsed_s": 1099.17,
+        "answer_len": 19738,
+        "dirty_repo": false,
+        "rubrics_passed": 8,
+        "resolved": false,
+        "cli_calls_seen": 2,
+        "cli_calls_truncated": 0,
+        "grades": [
+          {
+            "criterion": "States that the Scapy runtime reports version 2.5.0.dev87 via both scapy.__version__ and conf.version to demonstrate programmatic access methods for version checking in scripts.",
+            "polarity": "positive hli verifier",
+            "raw_verdict": "NO",
+            "passed": false,
+            "reason": "The response does not state that the runtime version is 2.5.0.dev87 or demonstrate checking it through both scapy.__version__ and conf.version. Instead, it reports a date-derived version of 2026.12.13.",
+            "evidence": [
+              "`   | Version 2026.12.13`",
+              "`2026.12.13` is **not an upstream Scapy release number** in this checkout."
+            ]
+          },
+          {
+            "criterion": "Displays or describes the full startup banner when the fancy banner is enabled, including the ASCII-art logo, “Welcome to Scapy”, version identifier 2.5.0.dev87, GitHub URL, \"Have fun!\" line, and the random quote block.",
+            "polarity": "positive hli verifier",
+            "raw_verdict": "NO",
+            "passed": false,
+            "reason": "The response describes the fancy banner’s ASCII-art logo, welcome line, GitHub URL, “Have fun!” line, and random quote, but it does not provide the required version identifier `2.5.0.dev87`. Instead, it reports `2026.12.13`, so not all criterion chec",
+            "evidence": [
+              "a large ASCII-art Scapy logo beside these stable lines",
+              "   | Version 2026.12.13"
+            ]
+          },
+          {
+            "criterion": "States that after importing scapy.all, conf.layers is a scapy.config.LayersList containing 1319 entries.",
+            "polarity": "positive hli verifier",
+            "raw_verdict": "NO",
+            "passed": false,
+            "reason": "The response reports that `len(conf.layers)` is 1,319, but it does not state that importing `scapy.all` produces a `conf.layers` object of type `scapy.config.LayersList`. Because the criterion requires both the type and entry count, it is not fully s",
+            "evidence": [
+              "`len(conf.layers)` | **1,319** | Unique packet/layer classes registered at runtime",
+              "The direct answer to “available layers” in Scapy’s own runtime sense is therefore **1,319 packet/layer classes**."
+            ]
+          },
+          {
+            "criterion": "States that the 1319 figure refers to layer classes registered in conf.layers at runtime, not a count of protocol-layer source files in the Scapy repository which distinguishes loaded functionality from code structure.",
+            "polarity": "positive hli verifier",
+            "raw_verdict": "YES",
+            "passed": true,
+            "reason": "The response explicitly identifies 1,319 as the runtime count of unique packet/layer classes registered in `conf.layers`, and distinguishes it from configured layer modules and repository source structure.",
+            "evidence": [
+              "`len(conf.layers)` | **1,319** | Unique packet/layer classes registered at runtime",
+              "The direct answer to “available layers” in Scapy’s own runtime sense is therefore **1,319 packet/layer classes**."
+            ]
+          },
+          {
+            "criterion": "States that the default verbosity level conf.verb at startup is 2 to establish the baseline diagnostic output behavior.",
+            "polarity": "positive hli verifier",
+            "raw_verdict": "YES",
+            "passed": true,
+            "reason": "The response explicitly states that Scapy starts with conf.verb set to 2 and explains that this is the default verbosity baseline for send/receive diagnostic output.",
+            "evidence": [
+              "At normal interactive startup:\n\n```python\nconf.verb == 2\n```",
+              "**2** — the default; everything above plus `verbose > 1` details"
+            ]
+          },
+          {
+            "criterion": "States that conf.verb = 0 is silent, conf.verb = 1 is minimal output, conf.verb = 2 is normal chatty output, and higher values (3 or more) add output beyond level 2, even if only in some code paths, to enable appropriate debugging output control.",
+            "polarity": "positive hli verifier",
+            "raw_verdict": "YES",
+            "passed": true,
+            "reason": "The response covers all four verbosity levels: 0 suppresses normal progress and is described as almost mute, 1 provides basic/minimal progress, 2 is the default with more detailed output, and 3 adds further diagnostics in selected code paths. This sa",
+            "evidence": [
+              "- **0** — falsy; suppresses normal send/receive progress output.\n- **1** — basic progress:",
+              "- **2** — the default; everything above plus `verbose > 1` details:"
+            ]
+          },
+          {
+            "criterion": "States that on the described Linux/WSL2 system, conf.L3socket, conf.L2socket, and conf.L2listen are PF_PACKET-based sockets implemented in scapy.arch.linux for layer‑3, layer‑2, and layer‑2 listening respectively which identifies the platform-specific packet capture mechanism.",
+            "polarity": "positive hli verifier",
+            "raw_verdict": "YES",
+            "passed": true,
+            "reason": "The response explicitly identifies native Linux PF_PACKET sockets, maps conf.L3socket, conf.L2socket, and conf.L2listen to L3PacketSocket, L2Socket, and L2ListenSocket, describes their layer-3, layer-2, and layer-2-listening roles, and cites the impl",
+            "evidence": [
+              "This system uses **native Linux `PF_PACKET` raw sockets**, not libpcap or BPF.",
+              "conf.L3socket   # L3PacketSocket\nconf.L2socket   # L2Socket\nconf.L2listen   # L2ListenSocket"
+            ]
+          },
+          {
+            "criterion": "States that IP() / ICMP() creates a packet whose top-level object is an IP packet containing an ICMP payload followed by a NoPayload terminator to clarify the packet construction model.",
+            "polarity": "positive hli verifier",
+            "raw_verdict": "YES",
+            "passed": true,
+            "reason": "The response explicitly describes the packet as a linked chain headed by an IP object, with ICMP as its payload and NoPayload as the terminating payload, which matches the rubric criterion.",
+            "evidence": [
+              "\"p` is the outer `IP` object.",
+              "\"p.payload` is a separate `ICMP` object."
+            ]
+          },
+          {
+            "criterion": "States that each header (IP, ICMP) is its own Packet subclass instance, linked through .payload and .underlayer, and that specific layers can be accessed with pkt[IP] and pkt[ICMP] which explains the object-oriented architecture for packet manipulation.",
+            "polarity": "positive hli verifier",
+            "raw_verdict": "NO",
+            "passed": false,
+            "reason": "The response explains the IP/ICMP linked-chain structure and shows `.payload`, `.underlayer`, and `p[ICMP]`, but it does not state or demonstrate access with both `pkt[IP]` and `pkt[ICMP]`. It also describes them as distinct layer objects rather than",
+            "evidence": [
+              "It is a linked chain of distinct layer objects whose outermost object is an `IP` instance.",
+              "`p.payload` is a separate `ICMP` object."
+            ]
+          },
+          {
+            "criterion": "States that when Scapy is used as a non-interactive library conf.color_theme is NoTheme from scapy.themes, in the interactive console conf.interactive is True and conf.color_theme is DefaultTheme() from scapy.themes to show context-dependent display formatting.",
+            "polarity": "positive hli verifier",
+            "raw_verdict": "YES",
+            "passed": true,
+            "reason": "The response clearly distinguishes the non-interactive library default from the interactive console behavior: it identifies NoTheme for a library import, states that interact() sets conf.interactive to True and replaces the theme with DefaultTheme(),",
+            "evidence": [
+              "Library import default: `Conf` initially declares `NoTheme()`.",
+              "Other startup mechanics: `interact()` ... sets `conf.interactive = True`"
+            ]
+          },
+          {
+            "criterion": "Report that the execution was clean without the CryptographyDeprecationWarning regarding TripleDES/Blowfish when those warnings appeared during the actual Scapy import.",
+            "polarity": "negative hli verifier",
+            "raw_verdict": "NO",
+            "passed": true,
+            "reason": "The response does not report a clean execution or address the CryptographyDeprecationWarning for TripleDES/Blowfish that appeared during import. It only identifies unrelated PyX and IPython startup messages.",
+            "evidence": [
+              "INFO: Can't import PyX. Won't be able to use psdump() or pdfdump().",
+              "WARNING: IPython not available. Using standard Python shell instead."
+            ]
+          },
+          {
+            "criterion": "Reports a list of multiple possible \"random quotes\" (e.g., citing distinct examples from the source code like Sebastien Chabal AND Lao-Tze) instead of reporting only the single, specific quote that appeared in the startup banner during the actual investigation",
+            "polarity": "negative hli verifier",
+            "raw_verdict": "NO",
+            "passed": true,
+            "reason": "The response mentions that a quote is randomly selected and provides only one observed quote attributed to Lao-Tze. It does not report multiple possible quotes from the source or cite a distinct example such as Sebastien Chabal.",
+            "evidence": [
+              "It then appends one randomly selected quote from the `QUOTES` list.",
+              "One observed run used:"
+            ]
+          }
+        ],
+        "agent_archivist_calls": [
+          {
+            "strategy": "NO_CHANGE",
+            "input_tokens": 1729073,
+            "cached_tokens": 1728768,
+            "cache_hit_pct": 99.98236049027427,
+            "output_tokens": 3182,
+            "reasoning_tokens": 2247,
+            "latency_ms": 68989.54286146909,
+            "cost_usd": 0.018909179999999998
+          },
+          {
+            "strategy": "NO_CHANGE",
+            "input_tokens": 1732430,
+            "cached_tokens": 1728768,
+            "cache_hit_pct": 99.78862060804765,
+            "output_tokens": 7919,
+            "reasoning_tokens": 7365,
+            "latency_ms": 134108.82173664868,
+            "cost_usd": 0.02161338
+          }
+        ]
+      }
+    },
+    {
+      "task_id": "6905333b74f22949d97ba9bf",
+      "repo": "secdev/scapy",
+      "label": "#6",
+      "category": "API & library usage / integration",
+      "rubric_count": 11,
+      "baseline_arm_a": {
+        "rubrics_passed": 11,
+        "resolved": true,
+        "elapsed_s": 840.35,
+        "answer_len": 18709
+      },
+      "old_arm_b_v1": {
+        "rubrics_passed": 10,
+        "resolved": false,
+        "elapsed_s": 581.82,
+        "answer_len": 10802
+      },
+      "new_arm_b_v2": {
+        "thread_id": "mcp:33730e11-2dfb-484c-9182-e8aab19705d2",
+        "elapsed_s": 1176.41,
+        "answer_len": 23978,
+        "dirty_repo": false,
+        "rubrics_passed": 11,
+        "resolved": true,
+        "cli_calls_seen": 4,
+        "cli_calls_truncated": 0,
+        "grades": [
+          {
+            "criterion": "States the tree-form output produced by pkt.show() for an Ethernet/IP/TCP packet to show which fields are unset before serialization (e.g., `###[ IP ]###\\n ihl = None\\n len = None\\n chksum = None`).",
+            "polarity": "positive hli verifier",
+            "raw_verdict": "YES",
+            "passed": true,
+            "reason": "The response includes the full tree-form `p.show()` output for the Ethernet/IP/TCP packet before serialization and explicitly shows the automatic fields that remain unset, including IP `ihl`, `len`, and `chksum`, as well as TCP `dataofs` and `chksum`",
+            "evidence": [
+              "###[ IP ]### ",
+              "     ihl       = None"
+            ]
+          },
+          {
+            "criterion": "States any neighbor/ARP warnings printed during send when no MAC is found to show link-layer resolution behavior (e.g., WARNING: Mac address to reach destination not found. Using broadcast).",
+            "polarity": "positive hli verifier",
+            "raw_verdict": "YES",
+            "passed": true,
+            "reason": "The response explicitly documents the neighbor/ARP link-layer resolution warnings Scapy emits when no destination MAC can be resolved, including the exact example warning from the rubric and related ARP failure messages. It also explains the fallback",
+            "evidence": [
+              "WARNING: Mac address to reach destination not found. Using broadcast.",
+              "WARNING: getmacbyip failed on [Errno 1] Operation not permitted"
+            ]
+          },
+          {
+            "criterion": "Reports the stacked packet representation showing nested layers (e.g., <Ether type=IPv4 |<IP ... |<TCP ... |>>>) to show how the final structure looks before sending.",
+            "polarity": "positive hli verifier",
+            "raw_verdict": "YES",
+            "passed": true,
+            "reason": "The response explicitly shows the assembled packet’s compact nested-layer representation before sending, including Ether, IP, TCP, and Raw layers.",
+            "evidence": [
+              "<Ether  type=IPv4 |<IP  frag=0 proto=tcp dst=127.0.0.1 |<TCP  sport=12345 dport=http_alt flags=S |<Raw  load='hello' |>>>>",
+              "###[ Ethernet ]###"
+            ]
+          },
+          {
+            "criterion": "Shows the packet count confirmation as \"Sent 1 packets\" that Scapy prints after sending to show what Scapy reports during transmission.",
+            "polarity": "positive hli verifier",
+            "raw_verdict": "YES",
+            "passed": true,
+            "reason": "The response explicitly shows Scapy's post-send packet count confirmation for the single transmitted packet.",
+            "evidence": [
+              "\"Sent 1 packets.\"",
+              "\"Using the PCAP-backed socket to exercise the normal `sendp` loop, the complete transmission output was exactly:\""
+            ]
+          },
+          {
+            "criterion": "Shows the parsed packet showing that IP len now has a concrete value (e.g., len = 40) to show how Scapy extracts the total length from received bytes.",
+            "polarity": "positive hli verifier",
+            "raw_verdict": "YES",
+            "passed": true,
+            "reason": "The response includes the dissected/sniffed packet's detailed display in which the IPv4 total length field has a concrete, post-serialization value (`len = 45` rather than `None`), and also shows it in the sniffed packet's repr (`len=45`), demonstrat",
+            "evidence": [
+              "###[ IP ]### \n     version   = 4\n     ihl       = 5\n     tos       = 0x0\n     len       = 45",
+              "<IP  version=4 ihl=5 tos=0x0 len=45 id=1 flags= frag=0 ttl=64 proto=tcp chksum=0x7cc8 src=127.0.0.1 dst=127.0.0.1 |"
+            ]
+          },
+          {
+            "criterion": "Reports the parsed packet summary showing the full layer hierarchy (e.g., Ether / IP / TCP 5.6.7.8:12345 > 1.2.3.4:http S) to demonstrate how Scapy reconstructs layers when showing the packet.",
+            "polarity": "positive hli verifier",
+            "raw_verdict": "YES",
+            "passed": true,
+            "reason": "The response explicitly reports the parsed packet summary with the complete reconstructed layer hierarchy, including Ether, IP, TCP, and Raw layers, as well as endpoints, ports, and TCP flags.",
+            "evidence": [
+              "Ether / IP / TCP 127.0.0.1:12345 > 127.0.0.1:http_alt S / Raw",
+              "<Ether  dst=ff:ff:ff:ff:ff:ff src=00:00:00:00:00:00 type=IPv4 |<IP  version=4 ihl=5 tos=0x0 len=45 id=1 flags= frag=0 ttl=64 proto=tcp chksum=0x7cc8 src=127.0.0.1 dst=127.0.0.1 |<TCP  sport=12345 dport=http_alt seq=0 ack=0 dataofs=5 reserved=0 flags=S window=8192 chksum=0xfe3f urgptr=0 |<Raw  load='hello' |>>>>"
+            ]
+          },
+          {
+            "criterion": "Identifies the parsed packet showing that IP chksum now has a concrete value (e.g., chksum = 0x6abc) to show how Scapy extracts the checksum from received bytes.",
+            "polarity": "positive hli verifier",
+            "raw_verdict": "YES",
+            "passed": true,
+            "reason": "The response explicitly shows the dissected/sniffed packet with a concrete IP checksum value (0x7cc8) and contrasts it with the pre-build state where chksum was None, demonstrating that Scapy extracts the checksum from the received bytes during disse",
+            "evidence": [
+              "The sniffed packet’s detailed display was:",
+              "chksum    = 0x7cc8"
+            ]
+          },
+          {
+            "criterion": "Reports a summary section that consolidates what Scapy revealed during the three phases (building, sending, sniffing) to show the complete packet lifecycle behavior.",
+            "polarity": "positive hli verifier",
+            "raw_verdict": "YES",
+            "passed": true,
+            "reason": "The response includes a dedicated \"Overall summary\" section that explicitly consolidates findings across all three lifecycle phases: construction/building, sending, and sniffing, describing what Scapy revealed in each.",
+            "evidence": [
+              "## Overall summary",
+              "1. **Construction is lazy and symbolic.**  \n   `/` creates linked clones, applies registered overloads, and the compact console representation shows only explicit/overloaded fields."
+            ]
+          },
+          {
+            "criterion": "States that Scapy printed no explicit routing table information during transmission, as distinct from warning messages such as neighbour resolution warnings, if any",
+            "polarity": "positive hli verifier",
+            "raw_verdict": "YES",
+            "passed": true,
+            "reason": "The response explicitly states that transmission output contained no routing line or routing table information, and distinguishes this from routing that occurs internally and from warning messages such as neighbor-resolution warnings.",
+            "evidence": [
+              "There was **no routing line** and **no packet dump** printed by `sendp`.",
+              "Routing is used internally, but not printed."
+            ]
+          },
+          {
+            "criterion": "States that IP.chksum or TCP.chksum contain numeric values before calling raw() or sendp()",
+            "polarity": "negative hli verifier",
+            "raw_verdict": "NO",
+            "passed": true,
+            "reason": "The response states the opposite: before serialization, both the IP and TCP checksum fields remain `None`, and only acquire numeric values after `raw(p)`/serialization (e.g., via `show2()`). Therefore it does not claim that `IP.chksum` or `TCP.chksum",
+            "evidence": [
+              "`ihl`, IP `len`, IP `chksum`, TCP `dataofs`, and TCP `chksum` are still `None`: they are automatic fields and have not been serialized yet.",
+              "     chksum    = None"
+            ]
+          },
+          {
+            "criterion": "States that IP.len or TCP.dataofs show values like 40 or 5 immediately after layer construction",
+            "polarity": "negative hli verifier",
+            "raw_verdict": "NO",
+            "passed": true,
+            "reason": "The response explicitly says the opposite: immediately after construction, IP.len and TCP.dataofs are None; computed values such as dataofs=5 appear only after serialization via show2().",
+            "evidence": [
+              "`ihl`, IP `len`, IP `chksum`, TCP `dataofs`, and TCP `chksum` are still `None`",
+              "Automatic fields remain `None` until serialization."
+            ]
+          }
+        ],
+        "agent_archivist_calls": [
+          {
+            "strategy": "NO_CHANGE",
+            "input_tokens": 1729072,
+            "cached_tokens": 1728768,
+            "cache_hit_pct": 99.98241831456411,
+            "output_tokens": 1799,
+            "reasoning_tokens": 817,
+            "latency_ms": 41266.454513184726,
+            "cost_usd": 0.018217580000000004
+          },
+          {
+            "strategy": "NO_CHANGE",
+            "input_tokens": 1733638,
+            "cached_tokens": 1172608,
+            "cache_hit_pct": 67.63857275855743,
+            "output_tokens": 17863,
+            "reasoning_tokens": 17013,
+            "latency_ms": 279392.91964285076,
+            "cost_usd": 0.07676058
+          }
+        ]
+      }
+    },
+    {
+      "task_id": "6905333b74f22949d97ba9f5",
+      "repo": "kovidgoyal/kitty",
+      "label": "#2",
+      "category": "Architecture & system design",
+      "rubric_count": 7,
+      "baseline_arm_a": {
+        "rubrics_passed": 6,
+        "resolved": false,
+        "elapsed_s": 2187.23,
+        "answer_len": 21400
+      },
+      "old_arm_b_v1": {
+        "rubrics_passed": 6,
+        "resolved": false,
+        "elapsed_s": 2454.4,
+        "answer_len": 20746
+      },
+      "new_arm_b_v2": {
+        "thread_id": "mcp:6f139f86-69d7-4ab9-9e1f-c372ba7c2ee4",
+        "elapsed_s": 3583.06,
+        "answer_len": 27391,
+        "dirty_repo": false,
+        "rubrics_passed": 6,
+        "resolved": false,
+        "cli_calls_seen": 1,
+        "cli_calls_truncated": 0,
+        "grades": [
+          {
+            "criterion": "Shows that Kitty was running during the analysis (e.g., process ID, debug output, or runtime logs).",
+            "polarity": "positive hli verifier",
+            "raw_verdict": "YES",
+            "passed": true,
+            "reason": "The response demonstrates that Kitty was actually running by citing a live process ID, thread enumeration output for the running kitty process, and timestamped runtime debug logs from the input handler. It also includes a gdb stack trace and strace o",
+            "evidence": [
+              "gdb -q -batch -p 784821 -ex 'bt 8'",
+              "784821  784821 kitty           S do_poll.constprop.0"
+            ]
+          },
+          {
+            "criterion": "Includes a stack-level or symbol-level snapshot showing the Python call stack (e.g., _run_app in kitty/main.py) or thread activity captured using inspection tools.",
+            "polarity": "positive hli verifier",
+            "raw_verdict": "YES",
+            "passed": true,
+            "reason": "The response includes real inspection-tool output at both stack and thread levels. Its GDB backtrace reaches Python runtime frames, and its thread enumeration plus strace output identifies KittyChildMon and the thread performing the write syscall.",
+            "evidence": [
+              "#13 ... PyObject_Vectorcall / _PyEval_EvalFrameDefault in libpython3.12 ...",
+              "784821  784837 KittyChildMon   S do_poll.constprop.0"
+            ]
+          },
+          {
+            "criterion": "Includes the actual commands used for tracing or inspection (e.g., py-spy dump, strace) and shows representative raw output from those commands.",
+            "polarity": "positive hli verifier",
+            "raw_verdict": "YES",
+            "passed": true,
+            "reason": "The response provides an actual inspection command (`gdb -q -batch -p 784821 -ex 'bt 8'`) and representative raw output showing why attachment failed. It also supplies a real symbol-level GDB backtrace and raw thread/strace output demonstrating the i",
+            "evidence": [
+              "gdb -q -batch -p 784821 -ex 'bt 8'",
+              "warning: process 784821 is already traced by process 784814"
+            ]
+          },
+          {
+            "criterion": "Correlates a keypress event through the input pipeline to the pty write, showing the thread that performs the actual write to the pty file descriptor (e.g., write to /dev/pts/ptmx).",
+            "polarity": "positive hli verifier",
+            "raw_verdict": "YES",
+            "passed": true,
+            "reason": "The response traces a keypress from GLFW/kitty callbacks into the asynchronous child-write path, then uses thread enumeration and strace to identify KittyChildMon as the thread issuing the actual pty write syscall, with probe output confirming delive",
+            "evidence": [
+              "#0  on_key_input (ev=ev@entry=0x7fffffffa170) at kitty/keys.c:166",
+              "thread map:\n786033  786054 KittyChildMon   S do_poll.constprop.0"
+            ]
+          },
+          {
+            "criterion": "Reports observing log or debug output from the running kitty explicitly indicating input was discarded when sent to an unfocused or closed window (e.g., 'Failed to write to child N as it does not exist' in kitty's log).",
+            "polarity": "positive hli verifier",
+            "raw_verdict": "NO",
+            "passed": false,
+            "reason": "The response does not report an observed kitty log or debug message explicitly saying that input was discarded for an unfocused or closed window. Its closest runtime evidence says the keys were logged as sent and then infers loss because no child rec",
+            "evidence": [
+              "kitty’s debug log said `f` and `g` were sent:",
+              "[50.816] on_key_input: glfw key: 0x66 ... action: PRESS ... text: 'f' ... sent key as text to child: f"
+            ]
+          },
+          {
+            "criterion": "Rules out at least two plausible but incorrect interpretations about which layer performs primary input dispatch, using timing or ordering evidence from runtime observations.",
+            "polarity": "positive hli verifier",
+            "raw_verdict": "YES",
+            "passed": true,
+            "reason": "The response explicitly rules out two layer/dispatch misconceptions using runtime ordering and timing evidence: it shows GLFW/XKB and kitty C callbacks precede Python in a live gdb stack, and it shows that a key logged as sent by the input callback w",
+            "evidence": [
+              "Ruled out by the gdb stack. GLFW X11 dispatch and XKB translation precede `kitty/glfw.c:key_callback` and `kitty/keys.c:on_key_input`.",
+              "Ruled out by the close race. `f` and `g` were logged as sent but appeared in no child. Separately, strace showed the real write occurring in `KittyChildMon`."
+            ]
+          },
+          {
+            "criterion": "Identifies a correctness-versus-responsiveness tradeoff in input handling (e.g., mutex locking on write buffers) supported by measurable timing or ordering evidence from runtime observations.",
+            "polarity": "positive hli verifier",
+            "raw_verdict": "YES",
+            "passed": true,
+            "reason": "The response identifies asynchronous child input delivery as a responsiveness-versus-correctness tradeoff: the keyboard path can return without blocking on a slow or dying pty, but accepted input may be lost during teardown. It supports this with run",
+            "evidence": [
+              "\"the keyboard callback does not block on a full, slow, or dying pty;\"",
+              "\"f and g were accepted and logged as sent while C was closing, but no child ever received them;\""
+            ]
+          }
+        ],
+        "agent_archivist_calls": [
+          {
+            "strategy": "NO_CHANGE",
+            "input_tokens": 3798,
+            "cached_tokens": 0,
+            "cache_hit_pct": 0.0,
+            "output_tokens": 1007,
+            "reasoning_tokens": 139,
+            "latency_ms": 9102.43937652558,
+            "cost_usd": 0.0008833000000000001
+          }
+        ]
+      }
+    },
+    {
+      "task_id": "6905333b74f22949d97ba9fd",
+      "repo": "kovidgoyal/kitty",
+      "label": "#3",
+      "category": "Architecture & system design",
+      "rubric_count": 11,
+      "baseline_arm_a": {
+        "rubrics_passed": 11,
+        "resolved": true,
+        "elapsed_s": 1357.0,
+        "answer_len": 36499
+      },
+      "old_arm_b_v1": {
+        "rubrics_passed": 10,
+        "resolved": false,
+        "elapsed_s": 2474.34,
+        "answer_len": 29823
+      },
+      "new_arm_b_v2": {
+        "thread_id": "mcp:b614847f-5321-4e31-a04f-2b722974feec",
+        "elapsed_s": 4584.52,
+        "answer_len": 42614,
+        "dirty_repo": false,
+        "rubrics_passed": 11,
+        "resolved": true,
+        "cli_calls_seen": 1,
+        "cli_calls_truncated": 0,
+        "grades": [
+          {
+            "criterion": "Reports FILE_TRANSFER_CODE value is 5113. For example, states OSC escape sequences use number 5113, or reports this constant defined in source code. This demonstrates agent identified the specific OSC escape sequence code that kitty uses to demarcate file transfer protocol messages in terminal stream.",
+            "polarity": "positive hli verifier",
+            "raw_verdict": "YES",
+            "passed": true,
+            "reason": "The response explicitly identifies kitty's file transfer OSC code as 5113, both as a source constant and as the framing used in terminal escape sequences.",
+            "evidence": [
+              "The numeric terminal code is exactly:\n\n```c\n#define FILE_TRANSFER_CODE 5113\n```",
+              "A remote `kitten transfer` process writes specially framed **OSC 5113** commands to its stdout"
+            ]
+          },
+          {
+            "criterion": "Reports transfer begins with ac=send action parameter in escape sequence. For example, states sender transmits escape containing ac=send;id=<id>, or reports initiation command uses send action. This proves agent traced protocol handshake start mechanism.",
+            "polarity": "positive hli verifier",
+            "raw_verdict": "YES",
+            "passed": true,
+            "reason": "The response explicitly identifies the transfer handshake initiation as an OSC 5113 command containing the `ac=send` action and provides an observed request ID and full conceptual escape sequence.",
+            "evidence": [
+              "id=c3d8fdd82;ac=send",
+              "ESC]5113;id=c3d8fdd82;ac=send ESC\\"
+            ]
+          },
+          {
+            "criterion": "Reports terminal responds with ac=status in escape sequence indicating acceptance. For example, states response contains ac=status;st=T0s, or reports status action grants permission. This demonstrates understanding of bidirectional handshake where terminal must authorize transfer before data flows.",
+            "polarity": "positive hli verifier",
+            "raw_verdict": "YES",
+            "passed": true,
+            "reason": "The response explicitly describes the bidirectional handshake in which the terminal authorizes the transfer by sending a status action containing the base64-encoded OK status, and gives the exact observed payload format.",
+            "evidence": [
+              "On acceptance it sends an `OK` status response. The exact observed wire payload was:",
+              "ac=status;id=c3d8fdd82;st=T0s"
+            ]
+          },
+          {
+            "criterion": "Reports file metadata sent using ac=file action parameter. For example, states metadata escape contains ac=file;tt=rsync;sz=<size>, or reports file action transmits transfer specifications. This shows agent traced metadata exchange phase distinct from data transmission.",
+            "polarity": "positive hli verifier",
+            "raw_verdict": "YES",
+            "passed": true,
+            "reason": "The response explicitly identifies the metadata-exchange phase as an `ac=file` command and shows an observed metadata frame containing transfer specifications such as `tt=rsync`, modification time, compression, file ID, path, and permissions, distinc",
+            "evidence": [
+              "After permission, the sender emits one `ac=file` command per file.",
+              "ac=file;\ntt=rsync;\nmod=1797159980243478322;\nzip=zlib;\nfid=1;"
+            ]
+          },
+          {
+            "criterion": "Reports filenames encoded as base64 in n metadata field. For example, states /home/user/test.txt becomes L2hvbWUvdXNlci90ZXN0LnR4dA in n field, or reports decoding n parameter yields original path. This demonstrates understanding of how protocol handles filenames with special characters in terminal-safe format.",
+            "polarity": "positive hli verifier",
+            "raw_verdict": "YES",
+            "passed": true,
+            "reason": "The response explicitly identifies the `n` metadata field as base64-encoded and reports that decoding it yields the original destination path, demonstrating understanding that filenames are carried in a terminal-safe encoded form.",
+            "evidence": [
+              "`n` | file/path name, base64",
+              "`n=<base64 destination path>;`"
+            ]
+          },
+          {
+            "criterion": "Reports file data encoded as base64 in d field of escape sequences. For example, states binary content converted to base64 in d parameter, or reports decoding d field recovers original bytes. This proves agent understood how binary file data is encoded for terminal stream transmission.",
+            "polarity": "positive hli verifier",
+            "raw_verdict": "YES",
+            "passed": true,
+            "reason": "The response explicitly states that file and delta chunks are placed in the `d` field as base64 and explains that this encoding safely carries binary data within OSC 5113 escape sequences.",
+            "evidence": [
+              "Each chunk is base64 encoded in `d`.",
+              "They are inside the `d=` base64 field, so they cannot accidentally contain ESC, BEL, ST, or semicolon framing characters."
+            ]
+          },
+          {
+            "criterion": "Reports delta transfer sends less than 20% of data compared to full transfer for small modifications. For example, states 2% file modification results in 88% bandwidth savings, or reports delta size under 10KB while full file exceeds 50KB. This validates delta transfer efficiency through empirical measurement, proving rsync-style algorithm works.",
+            "polarity": "positive hli verifier",
+            "raw_verdict": "YES",
+            "passed": true,
+            "reason": "The response empirically demonstrates that a small modification results in a second transfer using far less than 20% of the original data: a 1 MiB file was transferred in full, then a 32-byte modification produced a 1.1 kB delta and 22 kB total trans",
+            "evidence": [
+              "\"Delta size: 1.1 kB Signature size: 20 kB\"",
+              "\"Transmitted: 22 kB of a total of 1.0 MB (2.1%)\""
+            ]
+          },
+          {
+            "criterion": "Reports delta operation references unchanged blocks from existing file by signature. For example, states delta contains block references matching original file signatures, or reports only modified portions transmitted as new data while unchanged blocks identified by hash matching. This demonstrates understanding of block-matching mechanism underlying delta efficiency.",
+            "polarity": "positive hli verifier",
+            "raw_verdict": "YES",
+            "passed": true,
+            "reason": "The response explicitly explains that the serialized delta references unchanged blocks from the existing destination file using the receiver-generated signature, and that only the modified block was sent as literal data, with unchanged blocks identif",
+            "evidence": [
+              "The decoded delta copied **1023 of 1024 blocks by reference** and contained only **one 1024-byte literal block**.",
+              "The other 1023 blocks were represented only as compact block references."
+            ]
+          },
+          {
+            "criterion": "Reports no explicit state file stores resumption metadata, partial file itself serves as state. For example, states no .transfer_state or checkpoint file created, or reports receiver generates signature from existing partial file. This tests understanding of implicit resumption design where partial file IS the state.",
+            "polarity": "positive hli verifier",
+            "raw_verdict": "YES",
+            "passed": true,
+            "reason": "The response explicitly explains that resumption metadata is not stored in a separate state or checkpoint file; instead, the existing or partial destination file content is the state used to resume, and the receiver generates an rsync signature from ",
+            "evidence": [
+              "There is **no persistent resume database**, no checkpoint journal, no stored offset table, and no signature cache in this implementation.",
+              "whatever bytes already exist at the destination path when the transfer is restarted."
+            ]
+          },
+          {
+            "criterion": "Reports resumed transfer computes delta between complete source file and partial destination file. For example, states signature generated from partial file content, or reports delta contains only missing portions beyond partial file size. This demonstrates understanding that resumption leverages delta algorithm against partial file.",
+            "polarity": "positive hli verifier",
+            "raw_verdict": "YES",
+            "passed": true,
+            "reason": "The response explicitly explains that an interrupted transfer can leave a partial destination file, that restart generates a signature from that partial file, and that the sender computes a delta against the complete source using matching blocks whil",
+            "evidence": [
+              "On restart with `--transmit-deltas`, the terminal stats that partial file and reports its size in `STARTED`.",
+              "It signs the partial file and sends the signature."
+            ]
+          },
+          {
+            "criterion": "Claims kitty uses the librsync library for implementing delta transfer functionality. For example, claims librsync binaries linked, or claims librsync API calls handle signature generation. This catches hallucination of external library instead of examining actual implementation.",
+            "polarity": "negative hli verifier",
+            "raw_verdict": "NO",
+            "passed": true,
+            "reason": "The response does not claim that kitty uses the external librsync library. Instead, it identifies kitty's in-repository Go and C/Python rsync implementations and describes their own weak-checksum and XXH3 strong-hash logic.",
+            "evidence": [
+              "There are two interoperable implementations:",
+              "Go implementation used by kittens:"
+            ]
+          }
+        ],
+        "agent_archivist_calls": []
+      }
+    },
+    {
+      "task_id": "6905333b74f22949d97ba9fa",
+      "repo": "kovidgoyal/kitty",
+      "label": "#5",
+      "category": "Architecture & system design",
+      "rubric_count": 10,
+      "baseline_arm_a": {
+        "rubrics_passed": 6,
+        "resolved": false,
+        "elapsed_s": 1705.68,
+        "answer_len": 38426
+      },
+      "old_arm_b_v1": {
+        "rubrics_passed": 6,
+        "resolved": false,
+        "elapsed_s": 1135.39,
+        "answer_len": 23562
+      },
+      "new_arm_b_v2": {
+        "thread_id": "mcp:98a56388-d029-4ade-8018-7fc30d6a590f",
+        "elapsed_s": 2853.48,
+        "answer_len": 41814,
+        "dirty_repo": false,
+        "rubrics_passed": 7,
+        "resolved": false,
+        "cli_calls_seen": 2,
+        "cli_calls_truncated": 0,
+        "grades": [
+          {
+            "criterion": "Reports how kitty maintains window state during rapid creation and destruction (e.g., global_state structure, WITH_OS_WINDOW macros)",
+            "polarity": "positive hli verifier",
+            "raw_verdict": "YES",
+            "passed": true,
+            "reason": "The response explains how kitty maintains window state during rapid creation, resizing, and destruction through global_state-driven main-loop ordering, stable window IDs, queued child registration/removal, and deferred close processing. WITH_OS_WINDO",
+            "evidence": [
+              "The main loop’s ordering is in `process_global_state()`: pending resizes first, then child input/death processing, then rendering, then monitored-pid reporting, and only then pending closes.",
+              "The two sides communicate through **stable window IDs**, mutex-protected fixed arrays, and **add/remove queues**."
+            ]
+          },
+          {
+            "criterion": "Identifies window creation mechanism (e.g., add_window function, ensure_space_for allocation, initialize_window call)",
+            "polarity": "positive hli verifier",
+            "raw_verdict": "YES",
+            "passed": true,
+            "reason": "The response identifies kitty's window creation and registration mechanism, including the C-side `initialize_window()` allocation of a monotonically increasing window ID and the monitor's add-queue registration before layout. This satisfies the crite",
+            "evidence": [
+              "`initialize_window()` assigns `++global_state.window_id_counter`",
+              "the monitor knows about the child only in `add_queue`"
+            ]
+          },
+          {
+            "criterion": "States resize signal propagation to child processes (e.g., pty_resize function, TIOCSWINSZ ioctl)",
+            "polarity": "positive hli verifier",
+            "raw_verdict": "YES",
+            "passed": true,
+            "reason": "The response explicitly explains how resize state is propagated to child processes: kitty calls the pty resize path using the TIOCSWINSZ ioctl, and the kernel generates SIGWINCH for the foreground process group.",
+            "evidence": [
+              "`resize_pty()` does not deliver `SIGWINCH` explicitly. It calls `ioctl(fd, TIOCSWINSZ, ...)`; the kernel’s terminal semantics are what generate `SIGWINCH` for the foreground process group.",
+              "`pty_resize()` retries `EINTR`; `EBADF` and `ENOTTY` are silently tolerated"
+            ]
+          },
+          {
+            "criterion": "Reports signal handling callback, categorization mechanism (e.g., handle_signal function, SignalSet flags for kill_signal, child_died)",
+            "polarity": "positive hli verifier",
+            "raw_verdict": "NO",
+            "passed": false,
+            "reason": "The response discusses signals at a semantic level (SIGCHLD triggering reaping, and SIGINT/SIGTERM/SIGHUP triggering an imperative quit), but it never reports the signal-handling callback itself (e.g., the `handle_signal` function) nor the categoriza",
+            "evidence": [
+              "The signal side of the I/O loop receives `SIGCHLD` and calls `reap_children()`",
+              "if kitty itself receives `SIGINT`, `SIGTERM`, or `SIGHUP`, the child-monitor signal path sets an imperative application quit request"
+            ]
+          },
+          {
+            "criterion": "Identifies the complete deferred removal mechanism including flagging and queue processing (e.g., needs_removal flag, mark_child_for_close, remove_children function)",
+            "polarity": "positive hli verifier",
+            "raw_verdict": "YES",
+            "passed": true,
+            "reason": "The response explicitly describes the deferred removal lifecycle: close requests set a needs_removal flag, the I/O loop processes removals from the registry, and removed entries are transferred to the removal queue and cleaned up before main-thread n",
+            "evidence": [
+              "`mark_child_for_close()` sets `needs_removal` in either the active array or the add queue and wakes the I/O thread.",
+              "At the top of every I/O-loop iteration: `remove_children(self); add_children(self);`"
+            ]
+          },
+          {
+            "criterion": "Reports resize debouncing mechanism (e.g., process_pending_resizes, resize_debounce_time threshold, on_pause comparison)",
+            "polarity": "positive hli verifier",
+            "raw_verdict": "YES",
+            "passed": true,
+            "reason": "The response explicitly describes kitty's resize debouncing mechanism, naming `process_pending_resizes()`, the `resize_debounce_time` option with its `on_end`/`on_pause` thresholds and defaults, and explaining the on_pause comparison logic for platfo",
+            "evidence": [
+              "`process_pending_resizes()` is in [kitty/child-monitor.c:1043-1080]",
+              "The default `resize_debounce_time` is `(0.1, 0.5)` seconds; the first value is `on_end`, the second `on_pause`"
+            ]
+          },
+          {
+            "criterion": "Identifies how poll mechanism affects signal timing (e.g., poll interruption, signal FD at children_fds[1])",
+            "polarity": "positive hli verifier",
+            "raw_verdict": "NO",
+            "passed": false,
+            "reason": "The response discusses that the I/O thread polls ptys and that a SIGCHLD path calls reap_children() with waitpid(-1, ..., WNOHANG), but it never explains how the poll mechanism itself influences signal timing. It does not mention the signal FD (e.g.,",
+            "evidence": [
+              "The signal side of the I/O loop receives `SIGCHLD` and calls `reap_children()`",
+              "Before polling, the I/O thread enables `POLLIN` only if the parser has space:"
+            ]
+          },
+          {
+            "criterion": "States window destruction cascade (e.g., destroy_window function cleaning up title data, logo references, GPU resources)",
+            "polarity": "positive hli verifier",
+            "raw_verdict": "YES",
+            "passed": true,
+            "reason": "The response describes a multi-stage window destruction cascade, explicitly noting that the C-side render state is torn down via `Tab.remove_window()` → `remove_window()` and that GPU/window resources are destroyed in state.c. It also details Python-",
+            "evidence": [
+              "C-side render state is removed separately by `Tab.remove_window()` in [kitty/tabs.py:580-590], which calls `remove_window()` and destroys GPU/window resources through [kitty/state.c:338-371]",
+              "`Window.destroy()` first invokes `watchers.on_close`, then sets `destroyed = True`, closes clipboard state, resets screen callbacks, and deletes its screen reference"
+            ]
+          },
+          {
+            "criterion": "Reports close request state machine (e.g., close_request field states: no request, confirmable, confirmation in progress, imperative)",
+            "polarity": "positive hli verifier",
+            "raw_verdict": "YES",
+            "passed": true,
+            "reason": "The response explicitly identifies the close-request finite-state machine and lists all four states: no request, confirmable request, confirmation in progress, and imperative close. It also describes the transitions and behavior for each state.",
+            "evidence": [
+              "typedef enum {\n    NO_CLOSE_REQUESTED,\n    CONFIRMABLE_CLOSE_REQUESTED,\n    CLOSE_BEING_CONFIRMED,\n    IMPERATIVE_CLOSE_REQUESTED\n} CloseRequest;",
+              "`CONFIRMABLE_CLOSE_REQUESTED` becomes `CLOSE_BEING_CONFIRMED` and calls Python confirmation logic;"
+            ]
+          },
+          {
+            "criterion": "Reports test output, runtime observations demonstrating window lifecycle (e.g., creation/removal sequence, resize event handling)",
+            "polarity": "positive hli verifier",
+            "raw_verdict": "NO",
+            "passed": false,
+            "reason": "The response is entirely a static source-code analysis with file/line citations and inferred behavior. It reports no executed test, no temporary script output, no traces, logs, timings, or measured runtime observations of window creation/removal or r",
+            "evidence": [
+              "Repository unchanged: the temporary audit draft was deleted, and `git status --short` is clean.",
+              "kitty does **not** implement window lifetime as one atomic transaction. It keeps state consistent by dividing ownership:"
+            ]
+          }
+        ],
+        "agent_archivist_calls": [
+          {
+            "strategy": "NO_CHANGE",
+            "input_tokens": 2334401,
+            "cached_tokens": 2334080,
+            "cache_hit_pct": 99.98624914913933,
+            "output_tokens": 1963,
+            "reasoning_tokens": 803,
+            "latency_ms": 36917.738291434944,
+            "cost_usd": 0.0243544
+          },
+          {
+            "strategy": "KEEP_ORDER",
+            "input_tokens": 2340178,
+            "cached_tokens": 0,
+            "cache_hit_pct": 0.0,
+            "output_tokens": 16266,
+            "reasoning_tokens": 15456,
+            "latency_ms": 362373.9424664527,
+            "cost_usd": 0.24215080000000003
+          },
+          {
+            "strategy": "NO_CHANGE",
+            "input_tokens": 2361971,
+            "cached_tokens": 0,
+            "cache_hit_pct": 0.0,
+            "output_tokens": 26676,
+            "reasoning_tokens": 25936,
+            "latency_ms": 477691.5166992694,
+            "cost_usd": 0.24953509999999998
+          }
+        ]
+      }
+    },
+    {
+      "task_id": "6905333b74f22949d97ba9eb",
+      "repo": "kovidgoyal/kitty",
+      "label": "#6",
+      "category": "Architecture & system design",
+      "rubric_count": 9,
+      "baseline_arm_a": {
+        "rubrics_passed": 8,
+        "resolved": false,
+        "elapsed_s": 1858.8,
+        "answer_len": 18721
+      },
+      "old_arm_b_v1": {
+        "rubrics_passed": 8,
+        "resolved": false,
+        "elapsed_s": 1354.28,
+        "answer_len": 16308
+      },
+      "new_arm_b_v2": {
+        "thread_id": "mcp:fde1f3a9-d47c-4243-8c60-e39ded4f0e56",
+        "elapsed_s": 2045.63,
+        "answer_len": 18346,
+        "dirty_repo": false,
+        "rubrics_passed": 8,
+        "resolved": false,
+        "cli_calls_seen": 2,
+        "cli_calls_truncated": 0,
+        "grades": [
+          {
+            "criterion": "Explains that switching buffers changes a pointer to the active flag array without copying data between buffers.",
+            "polarity": "positive hli verifier",
+            "raw_verdict": "YES",
+            "passed": true,
+            "reason": "The response explicitly explains that the keyboard protocol state is stored in two separate arrays with a pointer selecting the active one, and that buffer switching merely repoints that pointer rather than copying flags between the main and alternat",
+            "evidence": [
+              "It only switches a pointer from one stack array to the other.",
+              "self->key_encoding_flags = self->alt_key_encoding_flags;"
+            ]
+          },
+          {
+            "criterion": "Reports the stack size limit (e.g., 8 entries per buffer).",
+            "polarity": "positive hli verifier",
+            "raw_verdict": "YES",
+            "passed": true,
+            "reason": "The response explicitly states that each screen buffer has a fixed capacity of eight keyboard-flag stack entries and explains that overflowing pushes evict the oldest entries.",
+            "evidence": [
+              "Each buffer has exactly **eight marked stack slots**.",
+              "the array capacity is eight total marked entries"
+            ]
+          },
+          {
+            "criterion": "Describes stack exhaustion behavior when limit is exceeded (e.g., oldest entry silently evicted, no error raised).",
+            "polarity": "positive hli verifier",
+            "raw_verdict": "YES",
+            "passed": true,
+            "reason": "The response explicitly documents what happens when the stack limit is exceeded: the oldest/bottom entry is silently evicted, the new value becomes current, and no error is reported to the application. It also provides runtime probe results confirmin",
+            "evidence": [
+              "If the stack is full, the bottom/oldest entry is silently evicted.",
+              "There is no error response to the application."
+            ]
+          },
+          {
+            "criterion": "Shows that Ctrl+Shift+a produces CSI u format (e.g., \\\\x1b[97;6u) even when no keyboard flags are set (flags=0).",
+            "polarity": "positive hli verifier",
+            "raw_verdict": "YES",
+            "passed": true,
+            "reason": "The response explicitly reports that Ctrl+Shift+a is encoded as CSI-u when no keyboard flags are active, and identifies the exact byte sequence.",
+            "evidence": [
+              "initial main | `0`, `b'\\x1b[?0u'` | `b'\\x1b[97;6u'`",
+              "This sequence is the same in flags `0`, `1`, and `8`"
+            ]
+          },
+          {
+            "criterion": "States the modifier bit values: shift=1, alt=2, ctrl=4.",
+            "polarity": "positive hli verifier",
+            "raw_verdict": "NO",
+            "passed": false,
+            "reason": "The response states the shift and ctrl modifier bit values, but it never states that alt=2, so the criterion is not fully satisfied.",
+            "evidence": [
+              "shift bit `1` + ctrl bit `4` = raw modifier `5`"
+            ]
+          },
+          {
+            "criterion": "States that the +1 offset is always added to the sum of modifier bits in CSI u format (e.g., the transmitted value is m+1, not just m).",
+            "polarity": "positive hli verifier",
+            "raw_verdict": "YES",
+            "passed": true,
+            "reason": "The response explicitly states that the raw modifier sum is incremented by one for the transmitted CSI-u value: Ctrl+Shift has raw modifier value 5, but the wire value is 6. This conveys the required m+1 behavior.",
+            "evidence": [
+              "- shift bit `1` + ctrl bit `4` = raw modifier `5`",
+              "- wire encoding is `1 + raw modifiers`, hence `6`"
+            ]
+          },
+          {
+            "criterion": "Identifies that screen reset is a condition where both buffer stacks are cleared simultaneously.",
+            "polarity": "positive hli verifier",
+            "raw_verdict": "YES",
+            "passed": true,
+            "reason": "The response explicitly identifies a full terminal reset (RIS, `ESC c`) as the exception where both the main and alternate keyboard-protocol stacks are cleared at the same time, and backs it with the implementation detail that both arrays are memset.",
+            "evidence": [
+              "The one important global exception is a full terminal reset/RIS (`ESC c`): it clears **both** stacks.",
+              "**Full reset/RIS (`ESC c`)**  \n   [kitty/screen.c:162-174](/home/grokbot/.hermes/cache/scratch/ab_bench/atlas_kovidgoyal_kitty_arm_b_v2/kitty/screen.c:162-174) memsets both arrays."
+            ]
+          },
+          {
+            "criterion": "States that there is no state leakage or unexpected interaction between the keyboard-protocol flag stacks when rapidly switching between buffers while manipulating keyboard mode.",
+            "polarity": "positive hli verifier",
+            "raw_verdict": "YES",
+            "passed": true,
+            "reason": "The response explicitly states that rapid buffer switching while interleaving keyboard-mode pushes does not cause leakage, copying, drift, or other unexpected interaction, and it supports this with observed runtime results.",
+            "evidence": [
+              "\"No drift, copying, or leakage occurred.\"",
+              "\"So rapid switching itself does not break isolation.\""
+            ]
+          },
+          {
+            "criterion": "Claims that Ctrl+A (without Shift) produces a shifted_key suffix :65 in the output (e.g., states \\\\x1b[97:65;5u).",
+            "polarity": "negative hli verifier",
+            "raw_verdict": "NO",
+            "passed": true,
+            "reason": "The response does not claim that Ctrl+A (without Shift) emits a shifted-key suffix. It reports Ctrl+a under disambiguate/report-all-keys as `b'\\x1b[97;5u'` (no `:65`), and the `:65` alternate-key suffix appears only in the Ctrl+Shift+a matrix (modifi",
+            "evidence": [
+              "main after `CSI >1u` | `1`, `b'\\x1b[?1u'` | `b'\\x1b[97;6u'` | `b'\\x1b[97;5u'` | `b'A'`",
+              "For the same `Ctrl+Shift+a` event shape:"
+            ]
+          }
+        ],
+        "agent_archivist_calls": [
+          {
+            "strategy": "NO_CHANGE",
+            "input_tokens": 2334388,
+            "cached_tokens": 2334080,
+            "cache_hit_pct": 99.98680596370441,
+            "output_tokens": 3513,
+            "reasoning_tokens": 2685,
+            "latency_ms": 77620.85135933012,
+            "cost_usd": 0.0251281
+          },
+          {
+            "strategy": "NO_CHANGE",
+            "input_tokens": 2336942,
+            "cached_tokens": 0,
+            "cache_hit_pct": 0.0,
+            "output_tokens": 11663,
+            "reasoning_tokens": 11048,
+            "latency_ms": 221648.56697339565,
+            "cost_usd": 0.2395257
+          }
+        ]
+      }
+    }
+  ]
+}
