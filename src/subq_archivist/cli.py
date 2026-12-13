@@ -3,6 +3,8 @@
 from __future__ import annotations
 
 import json
+import subprocess
+import sys
 from pathlib import Path
 from typing import Literal
 
@@ -149,6 +151,34 @@ def _dry_response() -> SubQResponse:
     return SubQResponse(text="")
 
 
+def _read_diff_text(root: Path, include_diff: bool, diff_file: Path | None) -> str:
+    """Load a git diff from the working tree, a file, or stdin ('-') for code review."""
+    parts: list[str] = []
+    if include_diff:
+        proc = subprocess.run(
+            ["git", "-C", str(root), "diff", "HEAD"],
+            capture_output=True,
+            text=True,
+            check=False,
+        )
+        diff_out = proc.stdout.strip()
+        if not diff_out:
+            proc2 = subprocess.run(["git", "-C", str(root), "diff"], capture_output=True, text=True, check=False)
+            diff_out = proc2.stdout.strip()
+        if diff_out:
+            parts.append(diff_out)
+    if diff_file is not None:
+        if str(diff_file) == "-":
+            stdin_text = sys.stdin.read().strip()
+            if stdin_text:
+                parts.append(stdin_text)
+        else:
+            file_text = diff_file.read_text(encoding="utf-8", errors="replace").strip()
+            if file_text:
+                parts.append(file_text)
+    return "\n\n".join(parts)
+
+
 @app.command("ask")
 def ask_command(
     question: str = typer.Argument(..., help="Question to ask about the repository."),
@@ -157,6 +187,8 @@ def ask_command(
     effort: Literal["low", "high", "max"] = typer.Option("low", "--effort", help="Reasoning effort."),
     strategy: Literal["auto", "keep", "delta", "reorder"] = typer.Option("auto", "--strategy", help="Context layout strategy."),
     model: str = typer.Option(DEFAULT_MODEL, "--model", help="SubQ model."),
+    diff: bool = typer.Option(False, "--diff", help="Attach current `git diff` from --repo for full-AST code review."),
+    diff_file: Path | None = typer.Option(None, "--diff-file", help="Attach a diff from file path (or '-' for stdin) for code review."),
     json_output: bool = typer.Option(False, "--json", help="Emit machine-readable JSON."),
     dry_run: bool = typer.Option(False, "--dry-run", help="Sync and score context without calling the API."),
     strip_docstrings: bool = typer.Option(False, "--strip-docstrings", help="Also strip Python docstrings."),
@@ -165,6 +197,18 @@ def ask_command(
     """Synchronize the index, optimize cache layout, and ask SubQ Savant."""
 
     root = repo.resolve()
+    diff_text = _read_diff_text(root, diff, diff_file)
+    effective_question = question
+    if diff_text:
+        effective_question = (
+            f"{question}\n\n"
+            "Review instructions: Be concise and surgical (under 350 words). "
+            "Report ONLY concrete bugs, edge cases, regressions, or missed call sites with exact `path:symbol` citations. "
+            "If the diff is sound, reply `PASS` plus a 2-sentence confirmation.\n\n"
+            "=== PROPOSED GIT DIFF FOR CODE REVIEW ===\n"
+            f"{diff_text}\n"
+            "=== END PROPOSED GIT DIFF ==="
+        )
     previous_state = load_index(root)
     # An index alone is not a sent model context: first-use must pay for the full
     # prompt rather than incorrectly classifying it as NO_CHANGE cache reuse.
@@ -191,6 +235,25 @@ def ask_command(
             horizon=DEFAULT_HORIZON,
             forced_strategy=_strategy_forced(strategy),
         )
+        # On stateful Responses API sessions, KEEP_ORDER breaks previous_response_id
+        # and forces a full cold re-upload. When auto-selecting and APPEND_DELTA is
+        # eligible (within bloat cap), prefer APPEND_DELTA to preserve the live KV session.
+        if (
+            strategy == "auto"
+            and endpoint == "responses"
+            and previous_state is not None
+            and previous_state.session.endpoint == "responses"
+            and previous_state.session.last_response_id
+            and decision.strategy == "KEEP_ORDER"
+            and any(c.strategy == "APPEND_DELTA" and c.eligible for c in decision.candidates)
+        ):
+            decision = optimize_layout(
+                old_layout,
+                new_slots,
+                previous_delta_entries=previous_deltas,
+                horizon=DEFAULT_HORIZON,
+                forced_strategy="APPEND_DELTA",
+            )
         if session_was_sent:
             logical_changed = (
                 sum(1 for path in new_slots if path not in old_slots)
@@ -217,7 +280,7 @@ def ask_command(
         err_console.print(f"[red]context optimization failed:[/red] {exc}")
         raise typer.Exit(2) from exc
 
-    full_prompt = _question_prompt(context, question)
+    full_prompt = _question_prompt(context, effective_question)
     prompt = full_prompt
     can_continue_responses = bool(
         endpoint == "responses"
@@ -227,11 +290,11 @@ def ask_command(
     )
     if can_continue_responses:
         if decision.strategy == "NO_CHANGE":
-            prompt = _continued_question_prompt(question)
+            prompt = _continued_question_prompt(effective_question)
         elif decision.strategy == "APPEND_DELTA":
             previous_delta_count = len(previous_deltas)
             new_entries = list(decision.delta_entries[previous_delta_count:]) or list(decision.delta_entries)
-            prompt = _delta_question_prompt("".join(render_delta_block(entry) for entry in new_entries), question)
+            prompt = _delta_question_prompt("".join(render_delta_block(entry) for entry in new_entries), effective_question)
     response = _dry_response()
     error: str | None = None
     use_session = can_continue_responses and decision.strategy in {"NO_CHANGE", "APPEND_DELTA"}
@@ -284,7 +347,7 @@ def ask_command(
                     # itself with references to the expired conversation.
                     recovery_order = ideal_static_order(new_slots)
                     recovery_context = build_context_payload(new_slots, recovery_order, max_tokens=max_tokens)
-                    recovery_prompt = _question_prompt(recovery_context, question)
+                    recovery_prompt = _question_prompt(recovery_context, effective_question)
                     prompt = recovery_prompt
                     use_session = False
                     response = client.create_response(recovery_prompt, effort=effort, use_session=False)

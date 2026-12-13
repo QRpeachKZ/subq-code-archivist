@@ -188,7 +188,12 @@ def judge_criterion_minimax(question: str, answer: str, title: str, polarity: st
     reason = ""
     evidence: list[str] = []
     for _attempt in range(3):
-        proc = run_cmd([OPENCODE_BIN, "run", "-m", "opencode-go/minimax-m4", "--archived", prompt], timeout=120)
+        try:
+            proc = run_cmd([OPENCODE_BIN, "run", "-m", "opencode-go/minimax-m4", "--archived", prompt], timeout=180)
+        except subprocess.TimeoutExpired:
+            print(f"judge timeout (attempt {_attempt + 1}/3)", flush=True)
+            time.sleep(2)
+            continue
         raw = proc.stdout.strip()
         m = re.search(r"\{[\s\S]*\}", raw)
         if m:
@@ -348,7 +353,7 @@ def main() -> None:
                 f"- Command: `{ARCHIVIST_BIN} ask \"<your question>\" --repo .`\n"
                 "- Step 1: Run 1 focused `archivist ask` query against the full AST to map every relevant file, symbol, data structure, and call path at once (avoid blind grep loops).\n"
                 "- Step 2: Read the exact cited lines locally so you can include accurate verbatim code snippets.\n"
-                "- Step 2.5: For every concrete value you state (lengths, counts, defaults, identifiers), re-verify it with a plain grep/read of the source; treat archivist as a map, not as ground truth.\\n"
+                "- Step 2.5: For every concrete value you state (lengths, counts, defaults, identifiers), re-verify it with a plain grep/read of the source; treat archivist as a map, not as ground truth.\n"
                 "- Step 3: Optionally run 1 final `archivist ask` check to verify no edge case or caller was missed (max 2 archivist calls total).\n"
                 "- Do NOT modify any source files in the repository and do NOT touch `.archivist/`.\n\n"
                 f"Question:\n{task['prompt']}"

@@ -1,0 +1,852 @@
+{
+  "generated_at": "2026-12-12T19:59:12.510818Z",
+  "summary": {
+    "repo": "django/django",
+    "completed": 10,
+    "arm_a_resolved": 10,
+    "arm_b_resolved": 10,
+    "arm_a_resolved_pct": 100.0,
+    "arm_b_resolved_pct": 100.0,
+    "delta_pp": 0.0,
+    "arm_a_file_hit_pct": 100.0,
+    "arm_b_file_hit_pct": 100.0,
+    "mcnemar": {
+      "both": 10,
+      "only_b_archivist_win": 0,
+      "only_a_baseline_win": 0,
+      "neither": 0
+    },
+    "avg_elapsed_s_arm_a": 156.0,
+    "avg_elapsed_s_arm_b": 425.4,
+    "total_agent_archivist_calls": 19,
+    "avg_calls_per_task": 1.9,
+    "agent_cache_hit_pct": 94.25,
+    "total_agent_subq_cost_usd": 0.43337,
+    "avg_subq_cost_per_task_usd": 0.04334
+  },
+  "tasks": [
+    {
+      "instance_id": "django__django-16801",
+      "base_commit": "3b62d8c83e3e48d2ed61cfa32a61c56d9e030293",
+      "created_at": "2023-04-26T07:23:56Z",
+      "arm_a": {
+        "run": {
+          "exit_code": 0,
+          "elapsed_s": 145.37,
+          "thread_id": "mcp:adf0595d-4a75-456f-a942-f2163882f460",
+          "status": "completed",
+          "reply_len": 892,
+          "error": null
+        },
+        "diff_len": 753,
+        "grade": {
+          "resolved": true,
+          "exit_code": 0,
+          "file_hit": true,
+          "gold_files": [
+            "django/db/models/fields/files.py"
+          ],
+          "agent_files": [
+            "django/db/models/fields/files.py"
+          ],
+          "output_tail": "Testing against Django installed in '/home/grokbot/.hermes/cache/scratch/ab_bench/grade_django_django__django-16801/django'\nFound 47 test(s).\nSystem check identified no issues (0 silenced).\n\nCreating test database for alias 'default'...\n...............................................\n----------------------------------------------------------------------\nRan 47 tests in 0.143s\n\nOK\nDestroying test database for alias 'default'...\n"
+        }
+      },
+      "arm_b": {
+        "run": {
+          "exit_code": 124,
+          "elapsed_s": 810.7,
+          "thread_id": "mcp:1d060d70-0e76-43e8-b651-5d69e5e30b04",
+          "status": "running",
+          "reply_len": 0,
+          "error": "t3 wait timeout after 720s (final status=running)"
+        },
+        "diff_len": 1763,
+        "grade": {
+          "resolved": true,
+          "exit_code": 0,
+          "file_hit": true,
+          "gold_files": [
+            "django/db/models/fields/files.py"
+          ],
+          "agent_files": [
+            "django/db/models/fields/files.py",
+            "tests/model_fields/test_imagefield.py"
+          ],
+          "output_tail": "Testing against Django installed in '/home/grokbot/.hermes/cache/scratch/ab_bench/grade_django_django__django-16801/django'\nFound 47 test(s).\nSystem check identified no issues (0 silenced).\n\nCreating test database for alias 'default'...\n...............................................\n----------------------------------------------------------------------\nRan 47 tests in 0.139s\n\nOK\nDestroying test database for alias 'default'...\n"
+        },
+        "prewarm": {
+          "strategy": "KEEP_ORDER",
+          "prompt_tokens": 1106946,
+          "cached_tokens": 0,
+          "cache_hit_pct": 0.0,
+          "cost_usd": 0.1106966
+        },
+        "agent_archivist_calls": []
+      }
+    },
+    {
+      "instance_id": "django__django-16819",
+      "base_commit": "0b0998dc151feb77068e2387c34cc50ef6b356ae",
+      "created_at": "2023-05-01T15:20:04Z",
+      "arm_a": {
+        "run": {
+          "exit_code": 0,
+          "elapsed_s": 124.07,
+          "thread_id": "mcp:6feedbff-bdb2-4fb5-96a1-ffb52e390ddb",
+          "status": "completed",
+          "reply_len": 613,
+          "error": null
+        },
+        "diff_len": 683,
+        "grade": {
+          "resolved": true,
+          "exit_code": 0,
+          "file_hit": true,
+          "gold_files": [
+            "django/db/migrations/operations/models.py"
+          ],
+          "agent_files": [
+            "django/db/migrations/operations/models.py"
+          ],
+          "output_tail": "Testing against Django installed in '/home/grokbot/.hermes/cache/scratch/ab_bench/grade_django_django__django-16819/django'\nFound 39 test(s).\nSystem check identified no issues (0 silenced).\n\n.......................................\n----------------------------------------------------------------------\nRan 39 tests in 0.057s\n\nOK\n"
+        }
+      },
+      "arm_b": {
+        "run": {
+          "exit_code": 0,
+          "elapsed_s": 338.89,
+          "thread_id": "mcp:5889ef67-2dae-4df2-bc1f-22654802d5a9",
+          "status": "completed",
+          "reply_len": 791,
+          "error": null
+        },
+        "diff_len": 1418,
+        "grade": {
+          "resolved": true,
+          "exit_code": 0,
+          "file_hit": true,
+          "gold_files": [
+            "django/db/migrations/operations/models.py"
+          ],
+          "agent_files": [
+            "django/db/migrations/operations/models.py",
+            "tests/migrations/test_optimizer.py"
+          ],
+          "output_tail": "Testing against Django installed in '/home/grokbot/.hermes/cache/scratch/ab_bench/grade_django_django__django-16819/django'\nFound 39 test(s).\nSystem check identified no issues (0 silenced).\n\n.......................................\n----------------------------------------------------------------------\nRan 39 tests in 0.032s\n\nOK\n"
+        },
+        "prewarm": {
+          "strategy": "KEEP_ORDER",
+          "prompt_tokens": 1106983,
+          "cached_tokens": 0,
+          "cache_hit_pct": 0.0,
+          "cost_usd": 0.1107078
+        },
+        "agent_archivist_calls": [
+          {
+            "strategy": "NO_CHANGE",
+            "input_tokens": 1107067,
+            "cached_tokens": 1106944,
+            "cache_hit_pct": 99.98888956133639,
+            "output_tokens": 4521,
+            "latency_ms": 109156.39490354806,
+            "cost_usd": 0.01334224,
+            "question_preview": "Where are migration operations optimized/reduced, specifically handling AddIndex and RemoveIndex? What is the root cause"
+          },
+          {
+            "strategy": "REORDER",
+            "input_tokens": 1326427,
+            "cached_tokens": 0,
+            "cache_hit_pct": 0.0,
+            "output_tokens": 2890,
+            "latency_ms": 98539.39537610859,
+            "cost_usd": 0.1340877,
+            "question_preview": "Review my proposed diff for bugs, edge cases, missed call sites, or regressions"
+          }
+        ]
+      }
+    },
+    {
+      "instance_id": "django__django-16877",
+      "base_commit": "98f6ada0e2058d67d91fb6c16482411ec2ca0967",
+      "created_at": "2023-05-19T23:11:10Z",
+      "arm_a": {
+        "run": {
+          "exit_code": 0,
+          "elapsed_s": 124.8,
+          "thread_id": "mcp:603e243f-307f-4069-b4aa-d008c181df58",
+          "status": "completed",
+          "reply_len": 789,
+          "error": null
+        },
+        "diff_len": 658,
+        "grade": {
+          "resolved": true,
+          "exit_code": 0,
+          "file_hit": true,
+          "gold_files": [
+            "django/template/defaultfilters.py"
+          ],
+          "agent_files": [
+            "django/template/defaultfilters.py"
+          ],
+          "output_tail": "Testing against Django installed in '/home/grokbot/.hermes/cache/scratch/ab_bench/grade_django_django__django-16877/django'\nFound 4 test(s).\nSystem check identified no issues (0 silenced).\n\n....\n----------------------------------------------------------------------\nRan 4 tests in 0.011s\n\nOK\n"
+        }
+      },
+      "arm_b": {
+        "run": {
+          "exit_code": 0,
+          "elapsed_s": 206.45,
+          "thread_id": "mcp:a47884d9-6347-4d0d-9c3d-0ff2407edf67",
+          "status": "completed",
+          "reply_len": 1271,
+          "error": null
+        },
+        "diff_len": 2136,
+        "grade": {
+          "resolved": true,
+          "exit_code": 0,
+          "file_hit": true,
+          "gold_files": [
+            "django/template/defaultfilters.py"
+          ],
+          "agent_files": [
+            "django/template/defaultfilters.py",
+            "docs/ref/templates/builtins.txt",
+            "docs/releases/5.0.txt"
+          ],
+          "output_tail": "Testing against Django installed in '/home/grokbot/.hermes/cache/scratch/ab_bench/grade_django_django__django-16877/django'\nFound 4 test(s).\nSystem check identified no issues (0 silenced).\n\n....\n----------------------------------------------------------------------\nRan 4 tests in 0.012s\n\nOK\n"
+        },
+        "prewarm": {
+          "strategy": "KEEP_ORDER",
+          "prompt_tokens": 1328795,
+          "cached_tokens": 0,
+          "cache_hit_pct": 0.0,
+          "cost_usd": 0.132891
+        },
+        "agent_archivist_calls": [
+          {
+            "strategy": "NO_CHANGE",
+            "input_tokens": 1328871,
+            "cached_tokens": 1328768,
+            "cache_hit_pct": 99.99224905954001,
+            "output_tokens": 4471,
+            "latency_ms": 90405.04885744303,
+            "cost_usd": 0.015533479999999999,
+            "question_preview": "Where should a new Django template filter escapeseq be implemented and tested, modeled after safeseq, and what exact inv"
+          },
+          {
+            "strategy": "APPEND_DELTA",
+            "input_tokens": 1340882,
+            "cached_tokens": 1328768,
+            "cache_hit_pct": 99.0965647983939,
+            "output_tokens": 1631,
+            "latency_ms": 38590.02620074898,
+            "cost_usd": 0.01531458,
+            "question_preview": "Review my proposed diff for bugs, edge cases, missed call sites, or regressions"
+          }
+        ]
+      }
+    },
+    {
+      "instance_id": "django__django-16899",
+      "base_commit": "d3d173425fc0a1107836da5b4567f1c88253191b",
+      "created_at": "2023-05-26T13:41:37Z",
+      "arm_a": {
+        "run": {
+          "exit_code": 0,
+          "elapsed_s": 100.01,
+          "thread_id": "mcp:91b31383-54c8-4212-bc15-4e724e68b932",
+          "status": "completed",
+          "reply_len": 1022,
+          "error": null
+        },
+        "diff_len": 3204,
+        "grade": {
+          "resolved": true,
+          "exit_code": 0,
+          "file_hit": true,
+          "gold_files": [
+            "django/contrib/admin/checks.py"
+          ],
+          "agent_files": [
+            "django/contrib/admin/checks.py",
+            "docs/ref/checks.txt",
+            "tests/admin_checks/tests.py"
+          ],
+          "output_tail": "Testing against Django installed in '/home/grokbot/.hermes/cache/scratch/ab_bench/grade_django_django__django-16899/django'\nFound 56 test(s).\nSystem check identified no issues (0 silenced).\n\nCreating test database for alias 'default'...\nCreating test database for alias 'other'...\n........................................................\n----------------------------------------------------------------------\nRan 56 tests in 0.107s\n\nOK\nDestroying test database for alias 'default'...\nDestroying test database for alias 'other'...\n"
+        }
+      },
+      "arm_b": {
+        "run": {
+          "exit_code": 0,
+          "elapsed_s": 207.28,
+          "thread_id": "mcp:5f79bb8e-4f0e-4eaf-a183-af3d0ee75f2b",
+          "status": "completed",
+          "reply_len": 799,
+          "error": null
+        },
+        "diff_len": 2293,
+        "grade": {
+          "resolved": true,
+          "exit_code": 0,
+          "file_hit": true,
+          "gold_files": [
+            "django/contrib/admin/checks.py"
+          ],
+          "agent_files": [
+            "django/contrib/admin/checks.py",
+            "tests/admin_checks/tests.py"
+          ],
+          "output_tail": "Testing against Django installed in '/home/grokbot/.hermes/cache/scratch/ab_bench/grade_django_django__django-16899/django'\nFound 56 test(s).\nSystem check identified no issues (0 silenced).\n\nCreating test database for alias 'default'...\nCreating test database for alias 'other'...\n........................................................\n----------------------------------------------------------------------\nRan 56 tests in 0.116s\n\nOK\nDestroying test database for alias 'default'...\nDestroying test database for alias 'other'...\n"
+        },
+        "prewarm": {
+          "strategy": "KEEP_ORDER",
+          "prompt_tokens": 1329138,
+          "cached_tokens": 0,
+          "cache_hit_pct": 0.0,
+          "cost_usd": 0.13291580000000003
+        },
+        "agent_archivist_calls": [
+          {
+            "strategy": "NO_CHANGE",
+            "input_tokens": 1329218,
+            "cached_tokens": 1329024,
+            "cache_hit_pct": 99.98540495238554,
+            "output_tokens": 2718,
+            "latency_ms": 60946.92913722247,
+            "cost_usd": 0.01466864,
+            "question_preview": "For django__django-16899, where are readonly_fields admin checks implemented, what exact invariant/error message pattern"
+          },
+          {
+            "strategy": "APPEND_DELTA",
+            "input_tokens": 1342686,
+            "cached_tokens": 1329152,
+            "cache_hit_pct": 98.99202047239638,
+            "output_tokens": 1469,
+            "latency_ms": 39132.63620343059,
+            "cost_usd": 0.015379420000000001,
+            "question_preview": "Review my proposed diff for bugs, edge cases, missed call sites, or regressions"
+          }
+        ]
+      }
+    },
+    {
+      "instance_id": "django__django-16901",
+      "base_commit": "ee36e101e8f8c0acde4bb148b738ab7034e902a0",
+      "created_at": "2023-05-30T05:08:34Z",
+      "arm_a": {
+        "run": {
+          "exit_code": 0,
+          "elapsed_s": 147.74,
+          "thread_id": "mcp:5041167f-f2fc-4c0b-accb-ca68b25a0937",
+          "status": "completed",
+          "reply_len": 1149,
+          "error": null
+        },
+        "diff_len": 2388,
+        "grade": {
+          "resolved": true,
+          "exit_code": 0,
+          "file_hit": true,
+          "gold_files": [
+            "django/db/models/sql/where.py"
+          ],
+          "agent_files": [
+            "django/db/models/sql/where.py",
+            "tests/xor_lookups/tests.py"
+          ],
+          "output_tail": "Testing against Django installed in '/home/grokbot/.hermes/cache/scratch/ab_bench/grade_django_django__django-16901/django'\nFound 7 test(s).\nSystem check identified no issues (0 silenced).\n\nCreating test database for alias 'default'...\n.......\n----------------------------------------------------------------------\nRan 7 tests in 0.041s\n\nOK\nDestroying test database for alias 'default'...\n"
+        }
+      },
+      "arm_b": {
+        "run": {
+          "exit_code": 0,
+          "elapsed_s": 324.8,
+          "thread_id": "mcp:b28d27f8-e7fa-4ad2-95e3-412896f520fe",
+          "status": "completed",
+          "reply_len": 1169,
+          "error": null
+        },
+        "diff_len": 2388,
+        "grade": {
+          "resolved": true,
+          "exit_code": 0,
+          "file_hit": true,
+          "gold_files": [
+            "django/db/models/sql/where.py"
+          ],
+          "agent_files": [
+            "django/db/models/sql/where.py",
+            "tests/xor_lookups/tests.py"
+          ],
+          "output_tail": "Testing against Django installed in '/home/grokbot/.hermes/cache/scratch/ab_bench/grade_django_django__django-16901/django'\nFound 7 test(s).\nSystem check identified no issues (0 silenced).\n\nCreating test database for alias 'default'...\n.......\n----------------------------------------------------------------------\nRan 7 tests in 0.025s\n\nOK\nDestroying test database for alias 'default'...\n"
+        },
+        "prewarm": {
+          "strategy": "KEEP_ORDER",
+          "prompt_tokens": 1329265,
+          "cached_tokens": 0,
+          "cache_hit_pct": 0.0,
+          "cost_usd": 0.13293850000000001
+        },
+        "agent_archivist_calls": [
+          {
+            "strategy": "NO_CHANGE",
+            "input_tokens": 1329369,
+            "cached_tokens": 1329152,
+            "cache_hit_pct": 99.9836764660527,
+            "output_tokens": 4252,
+            "latency_ms": 87538.51213958114,
+            "cost_usd": 0.01543922,
+            "question_preview": "Where is Django's fallback SQL compilation for XOR on databases without native XOR implemented, what exact invariant doe"
+          },
+          {
+            "strategy": "APPEND_DELTA",
+            "input_tokens": 1336978,
+            "cached_tokens": 1329280,
+            "cache_hit_pct": 99.42422388401305,
+            "output_tokens": 5093,
+            "latency_ms": 93299.05654676259,
+            "cost_usd": 0.0166091,
+            "question_preview": "Review my proposed diff for bugs, edge cases, missed call sites, or regressions"
+          }
+        ]
+      }
+    },
+    {
+      "instance_id": "django__django-16938",
+      "base_commit": "1136aa5005f0ae70fea12796b7e37d6f027b9263",
+      "created_at": "2023-06-03T11:18:11Z",
+      "arm_a": {
+        "run": {
+          "exit_code": 0,
+          "elapsed_s": 294.03,
+          "thread_id": "mcp:c6635f05-70b6-4e73-989e-ed98620207e7",
+          "status": "completed",
+          "reply_len": 1387,
+          "error": null
+        },
+        "diff_len": 7035,
+        "grade": {
+          "resolved": true,
+          "exit_code": 0,
+          "file_hit": true,
+          "gold_files": [
+            "django/core/serializers/python.py",
+            "django/core/serializers/xml_serializer.py"
+          ],
+          "agent_files": [
+            "django/core/serializers/python.py",
+            "django/core/serializers/xml_serializer.py",
+            "tests/serializers/models/base.py",
+            "tests/serializers/test_json.py",
+            "tests/serializers/test_jsonl.py",
+            "tests/serializers/test_xml.py",
+            "tests/serializers/test_yaml.py",
+            "tests/serializers/tests.py"
+          ],
+          "output_tail": "Testing against Django installed in '/home/grokbot/.hermes/cache/scratch/ab_bench/grade_django_django__django-16938/django'\nFound 135 test(s).\nSystem check identified no issues (1 silenced).\n\nCreating test database for alias 'default'...\n..............................................................................................sssssssssssssssssssssssss........s.......\n----------------------------------------------------------------------\nRan 135 tests in 0.521s\n\nOK (skipped=26)\nDestroying test database for alias 'default'...\n"
+        }
+      },
+      "arm_b": {
+        "run": {
+          "exit_code": 0,
+          "elapsed_s": 414.67,
+          "thread_id": "mcp:fb8b9b37-2ccd-4bb3-9c08-fbd251a3ebce",
+          "status": "completed",
+          "reply_len": 1213,
+          "error": null
+        },
+        "diff_len": 7454,
+        "grade": {
+          "resolved": true,
+          "exit_code": 0,
+          "file_hit": true,
+          "gold_files": [
+            "django/core/serializers/python.py",
+            "django/core/serializers/xml_serializer.py"
+          ],
+          "agent_files": [
+            "django/core/serializers/python.py",
+            "django/core/serializers/xml_serializer.py",
+            "docs/releases/4.2.2.txt",
+            "tests/serializers/models/base.py",
+            "tests/serializers/test_json.py",
+            "tests/serializers/test_jsonl.py",
+            "tests/serializers/test_xml.py",
+            "tests/serializers/test_yaml.py",
+            "tests/serializers/tests.py"
+          ],
+          "output_tail": "Testing against Django installed in '/home/grokbot/.hermes/cache/scratch/ab_bench/grade_django_django__django-16938/django'\nFound 135 test(s).\nSystem check identified no issues (1 silenced).\n\nCreating test database for alias 'default'...\n..............................................................................................sssssssssssssssssssssssss........s.......\n----------------------------------------------------------------------\nRan 135 tests in 0.545s\n\nOK (skipped=26)\nDestroying test database for alias 'default'...\n"
+        },
+        "prewarm": {
+          "strategy": "KEEP_ORDER",
+          "prompt_tokens": 1329174,
+          "cached_tokens": 0,
+          "cache_hit_pct": 0.0,
+          "cost_usd": 0.13292389999999998
+        },
+        "agent_archivist_calls": [
+          {
+            "strategy": "NO_CHANGE",
+            "input_tokens": 1329265,
+            "cached_tokens": 1329152,
+            "cache_hit_pct": 99.99149906151143,
+            "output_tokens": 4581,
+            "latency_ms": 82908.20635482669,
+            "cost_usd": 0.01559332,
+            "question_preview": "Root cause of django__django-16938: serialization of a many-to-many relation fails when the related model default manage"
+          },
+          {
+            "strategy": "APPEND_DELTA",
+            "input_tokens": 1341061,
+            "cached_tokens": 1329152,
+            "cache_hit_pct": 99.111971789501,
+            "output_tokens": 11671,
+            "latency_ms": 212905.09648807347,
+            "cost_usd": 0.02031792,
+            "question_preview": "Review my proposed diff for bugs, edge cases, missed call sites, or regressions"
+          }
+        ]
+      }
+    },
+    {
+      "instance_id": "django__django-16950",
+      "base_commit": "f64fd47a7627ed6ffe2df2a32ded6ee528a784eb",
+      "created_at": "2023-06-06T19:58:48Z",
+      "arm_a": {
+        "run": {
+          "exit_code": 0,
+          "elapsed_s": 184.92,
+          "thread_id": "mcp:f0ebcbee-1597-4108-a3e3-213e170000a2",
+          "status": "completed",
+          "reply_len": 1231,
+          "error": null
+        },
+        "diff_len": 2491,
+        "grade": {
+          "resolved": true,
+          "exit_code": 0,
+          "file_hit": true,
+          "gold_files": [
+            "django/forms/models.py"
+          ],
+          "agent_files": [
+            "django/forms/models.py",
+            "tests/model_formsets/test_uuid.py"
+          ],
+          "output_tail": "Testing against Django installed in '/home/grokbot/.hermes/cache/scratch/ab_bench/grade_django_django__django-16950/django'\nFound 7 test(s).\nSystem check identified no issues (1 silenced).\n\nCreating test database for alias 'default'...\n.......\n----------------------------------------------------------------------\nRan 7 tests in 0.029s\n\nOK\nDestroying test database for alias 'default'...\n"
+        }
+      },
+      "arm_b": {
+        "run": {
+          "exit_code": 0,
+          "elapsed_s": 713.53,
+          "thread_id": "mcp:1772aff6-8f67-4206-ab8b-1f2b52e94f3a",
+          "status": "completed",
+          "reply_len": 1288,
+          "error": null
+        },
+        "diff_len": 2494,
+        "grade": {
+          "resolved": true,
+          "exit_code": 0,
+          "file_hit": true,
+          "gold_files": [
+            "django/forms/models.py"
+          ],
+          "agent_files": [
+            "django/forms/models.py",
+            "tests/model_formsets/test_uuid.py"
+          ],
+          "output_tail": "Testing against Django installed in '/home/grokbot/.hermes/cache/scratch/ab_bench/grade_django_django__django-16950/django'\nFound 7 test(s).\nSystem check identified no issues (1 silenced).\n\nCreating test database for alias 'default'...\n.......\n----------------------------------------------------------------------\nRan 7 tests in 0.033s\n\nOK\nDestroying test database for alias 'default'...\n"
+        },
+        "prewarm": {
+          "strategy": "KEEP_ORDER",
+          "prompt_tokens": 1331915,
+          "cached_tokens": 0,
+          "cache_hit_pct": 0.0,
+          "cost_usd": 0.133206
+        },
+        "agent_archivist_calls": [
+          {
+            "strategy": "NO_CHANGE",
+            "input_tokens": 1332036,
+            "cached_tokens": 1331840,
+            "cache_hit_pct": 99.98528568296953,
+            "output_tokens": 16887,
+            "latency_ms": 292853.94566040486,
+            "cost_usd": 0.0217815,
+            "question_preview": "Django admin adding a parent object together with an inline whose FK uses to_field pointing at a parent UUIDField with d"
+          },
+          {
+            "strategy": "APPEND_DELTA",
+            "input_tokens": 1360752,
+            "cached_tokens": 1331968,
+            "cache_hit_pct": 97.88469904876126,
+            "output_tokens": 4120,
+            "latency_ms": 84108.53873379529,
+            "cost_usd": 0.01825808,
+            "question_preview": "Review my proposed diff for bugs, edge cases, missed call sites, or regressions"
+          }
+        ]
+      }
+    },
+    {
+      "instance_id": "django__django-17029",
+      "base_commit": "953f29f700a60fc09b08b2c2270c12c447490c6a",
+      "created_at": "2023-06-29T13:18:26Z",
+      "arm_a": {
+        "run": {
+          "exit_code": 0,
+          "elapsed_s": 117.25,
+          "thread_id": "mcp:9e04d5cd-bd68-4d83-9e66-b24ae50cff17",
+          "status": "completed",
+          "reply_len": 664,
+          "error": null
+        },
+        "diff_len": 1316,
+        "grade": {
+          "resolved": true,
+          "exit_code": 0,
+          "file_hit": true,
+          "gold_files": [
+            "django/apps/registry.py"
+          ],
+          "agent_files": [
+            "django/apps/registry.py",
+            "tests/apps/tests.py"
+          ],
+          "output_tail": "Testing against Django installed in '/home/grokbot/.hermes/cache/scratch/ab_bench/grade_django_django__django-17029/django'\nFound 44 test(s).\nSystem check identified no issues (0 silenced).\n\n............................................\n----------------------------------------------------------------------\nRan 44 tests in 0.028s\n\nOK\n"
+        }
+      },
+      "arm_b": {
+        "run": {
+          "exit_code": 0,
+          "elapsed_s": 220.29,
+          "thread_id": "mcp:7146cf6d-5fad-4540-9ee3-09d3e9ab2235",
+          "status": "completed",
+          "reply_len": 953,
+          "error": null
+        },
+        "diff_len": 1474,
+        "grade": {
+          "resolved": true,
+          "exit_code": 0,
+          "file_hit": true,
+          "gold_files": [
+            "django/apps/registry.py"
+          ],
+          "agent_files": [
+            "django/apps/registry.py",
+            "tests/apps/tests.py"
+          ],
+          "output_tail": "Testing against Django installed in '/home/grokbot/.hermes/cache/scratch/ab_bench/grade_django_django__django-17029/django'\nFound 44 test(s).\nSystem check identified no issues (0 silenced).\n\n............................................\n----------------------------------------------------------------------\nRan 44 tests in 0.047s\n\nOK\n"
+        },
+        "prewarm": {
+          "strategy": "KEEP_ORDER",
+          "prompt_tokens": 1331698,
+          "cached_tokens": 0,
+          "cache_hit_pct": 0.0,
+          "cost_usd": 0.1331823
+        },
+        "agent_archivist_calls": [
+          {
+            "strategy": "NO_CHANGE",
+            "input_tokens": 1331782,
+            "cached_tokens": 1331584,
+            "cache_hit_pct": 99.98513270189866,
+            "output_tokens": 1023,
+            "latency_ms": 22037.236127071083,
+            "cost_usd": 0.013847139999999999,
+            "question_preview": "Where are Apps.clear_cache and Apps.get_swappable_settings_name defined, what caches does clear_cache currently clear, a"
+          },
+          {
+            "strategy": "APPEND_DELTA",
+            "input_tokens": 1336311,
+            "cached_tokens": 1331712,
+            "cache_hit_pct": 99.65584358730865,
+            "output_tokens": 1486,
+            "latency_ms": 32659.608497284353,
+            "cost_usd": 0.014520020000000002,
+            "question_preview": "Review my proposed diff for bugs, edge cases, missed call sites, or regressions"
+          }
+        ]
+      }
+    },
+    {
+      "instance_id": "django__django-17084",
+      "base_commit": "f8c43aca467b7b0c4bb0a7fa41362f90b610b8df",
+      "created_at": "2023-07-17T16:54:19Z",
+      "arm_a": {
+        "run": {
+          "exit_code": 0,
+          "elapsed_s": 191.48,
+          "thread_id": "mcp:aa3a908f-3c09-4cb8-a44f-76a53bc54f30",
+          "status": "completed",
+          "reply_len": 1055,
+          "error": null
+        },
+        "diff_len": 2822,
+        "grade": {
+          "resolved": true,
+          "exit_code": 0,
+          "file_hit": true,
+          "gold_files": [
+            "django/db/models/sql/query.py"
+          ],
+          "agent_files": [
+            "django/db/models/sql/query.py",
+            "tests/aggregation/tests.py"
+          ],
+          "output_tail": "Testing against Django installed in '/home/grokbot/.hermes/cache/scratch/ab_bench/grade_django_django__django-17084/django'\nFound 108 test(s).\nSystem check identified no issues (0 silenced).\n\nCreating test database for alias 'default'...\n............................................................................................................\n----------------------------------------------------------------------\nRan 108 tests in 0.468s\n\nOK\nDestroying test database for alias 'default'...\n"
+        }
+      },
+      "arm_b": {
+        "run": {
+          "exit_code": 0,
+          "elapsed_s": 601.72,
+          "thread_id": "mcp:c3065df4-78fb-4b5f-bb8a-41b5aca04859",
+          "status": "completed",
+          "reply_len": 1018,
+          "error": null
+        },
+        "diff_len": 2822,
+        "grade": {
+          "resolved": true,
+          "exit_code": 0,
+          "file_hit": true,
+          "gold_files": [
+            "django/db/models/sql/query.py"
+          ],
+          "agent_files": [
+            "django/db/models/sql/query.py",
+            "tests/aggregation/tests.py"
+          ],
+          "output_tail": "Testing against Django installed in '/home/grokbot/.hermes/cache/scratch/ab_bench/grade_django_django__django-17084/django'\nFound 108 test(s).\nSystem check identified no issues (0 silenced).\n\nCreating test database for alias 'default'...\n............................................................................................................\n----------------------------------------------------------------------\nRan 108 tests in 0.437s\n\nOK\nDestroying test database for alias 'default'...\n"
+        },
+        "prewarm": {
+          "strategy": "KEEP_ORDER",
+          "prompt_tokens": 1331689,
+          "cached_tokens": 0,
+          "cache_hit_pct": 0.0,
+          "cost_usd": 0.1331844
+        },
+        "agent_archivist_calls": [
+          {
+            "strategy": "NO_CHANGE",
+            "input_tokens": 1331796,
+            "cached_tokens": 1331584,
+            "cache_hit_pct": 99.984081646138,
+            "output_tokens": 8798,
+            "latency_ms": 145930.97223713994,
+            "cost_usd": 0.01773604,
+            "question_preview": "Root cause of Django 4.2 regression: aggregate over annotation containing Window function raises SQL grouping error beca"
+          },
+          {
+            "strategy": "APPEND_DELTA",
+            "input_tokens": 1361100,
+            "cached_tokens": 1331712,
+            "cache_hit_pct": 97.84086400705311,
+            "output_tokens": 18665,
+            "latency_ms": 346566.80449843407,
+            "cost_usd": 0.025588420000000004,
+            "question_preview": "Review my proposed diff for bugs, edge cases, missed call sites, or regressions"
+          }
+        ]
+      }
+    },
+    {
+      "instance_id": "django__django-17087",
+      "base_commit": "4a72da71001f154ea60906a2f74898d32b7322a7",
+      "created_at": "2023-07-17T20:28:41Z",
+      "arm_a": {
+        "run": {
+          "exit_code": 0,
+          "elapsed_s": 130.17,
+          "thread_id": "mcp:09c3e487-5c58-43f8-b9f9-c791c63991ce",
+          "status": "completed",
+          "reply_len": 773,
+          "error": null
+        },
+        "diff_len": 1604,
+        "grade": {
+          "resolved": true,
+          "exit_code": 0,
+          "file_hit": true,
+          "gold_files": [
+            "django/db/migrations/serializer.py"
+          ],
+          "agent_files": [
+            "django/db/migrations/serializer.py",
+            "tests/migrations/test_writer.py"
+          ],
+          "output_tail": "Testing against Django installed in '/home/grokbot/.hermes/cache/scratch/ab_bench/grade_django_django__django-17087/django'\nFound 54 test(s).\nSystem check identified no issues (0 silenced).\n\n......................................................\n----------------------------------------------------------------------\nRan 54 tests in 0.039s\n\nOK\n"
+        }
+      },
+      "arm_b": {
+        "run": {
+          "exit_code": 0,
+          "elapsed_s": 415.23,
+          "thread_id": "mcp:59c837b7-0fcc-4498-b3f4-42d2e714e7ca",
+          "status": "completed",
+          "reply_len": 956,
+          "error": null
+        },
+        "diff_len": 2493,
+        "grade": {
+          "resolved": true,
+          "exit_code": 0,
+          "file_hit": true,
+          "gold_files": [
+            "django/db/migrations/serializer.py"
+          ],
+          "agent_files": [
+            "django/db/migrations/serializer.py",
+            "tests/migrations/test_writer.py"
+          ],
+          "output_tail": "Testing against Django installed in '/home/grokbot/.hermes/cache/scratch/ab_bench/grade_django_django__django-17087/django'\nFound 54 test(s).\nSystem check identified no issues (0 silenced).\n\n......................................................\n----------------------------------------------------------------------\nRan 54 tests in 0.133s\n\nOK\n"
+        },
+        "prewarm": {
+          "strategy": "KEEP_ORDER",
+          "prompt_tokens": 1331646,
+          "cached_tokens": 0,
+          "cache_hit_pct": 0.0,
+          "cost_usd": 0.1331666
+        },
+        "agent_archivist_calls": [
+          {
+            "strategy": "NO_CHANGE",
+            "input_tokens": 1331731,
+            "cached_tokens": 1331584,
+            "cache_hit_pct": 99.98896173476476,
+            "output_tokens": 3760,
+            "latency_ms": 65350.32891854644,
+            "cost_usd": 0.01521054,
+            "question_preview": "For django__django-17087: nested class methods used as Field.default serialize as appname.models.Capability.default inst"
+          },
+          {
+            "strategy": "APPEND_DELTA",
+            "input_tokens": 1338836,
+            "cached_tokens": 1331712,
+            "cache_hit_pct": 99.46789599323591,
+            "output_tokens": 1854,
+            "latency_ms": 41507.30987917632,
+            "cost_usd": 0.014956520000000001,
+            "question_preview": "Review my proposed diff for bugs, edge cases, missed call sites, or regressions"
+          },
+          {
+            "strategy": "APPEND_DELTA",
+            "input_tokens": 1344285,
+            "cached_tokens": 1338752,
+            "cache_hit_pct": 99.58840573241538,
+            "output_tokens": 2495,
+            "latency_ms": 49216.900571249425,
+            "cost_usd": 0.01518832,
+            "question_preview": "Review my proposed diff for bugs, edge cases, missed call sites, or regressions"
+          }
+        ]
+      }
+    }
+  ]
+}

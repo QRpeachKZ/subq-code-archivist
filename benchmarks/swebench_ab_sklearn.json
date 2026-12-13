@@ -1,0 +1,618 @@
+{
+  "generated_at": "2026-12-12T23:26:52.264504Z",
+  "summary": {
+    "repo": "scikit-learn/scikit-learn",
+    "completed": 7,
+    "arm_a_resolved": 7,
+    "arm_b_resolved": 7,
+    "arm_a_resolved_pct": 100.0,
+    "arm_b_resolved_pct": 100.0,
+    "delta_pp": 0.0,
+    "arm_a_file_hit_pct": 100.0,
+    "arm_b_file_hit_pct": 100.0,
+    "mcnemar": {
+      "both": 7,
+      "only_b_archivist_win": 0,
+      "only_a_baseline_win": 0,
+      "neither": 0
+    },
+    "avg_elapsed_s_arm_a": 899.4,
+    "avg_elapsed_s_arm_b": 1431.9,
+    "total_agent_archivist_calls": 15,
+    "avg_calls_per_task": 2.14,
+    "agent_cache_hit_pct": 56.26,
+    "total_agent_subq_cost_usd": 2.32065,
+    "avg_subq_cost_per_task_usd": 0.33152
+  },
+  "tasks": [
+    {
+      "instance_id": "scikit-learn__scikit-learn-25102",
+      "base_commit": "f9a1cf072da9d7375d6c2163f68a6038b13b310f",
+      "created_at": "2022-12-02T20:03:37Z",
+      "arm_a": {
+        "run": {
+          "exit_code": 0,
+          "elapsed_s": 1191.9,
+          "thread_id": "mcp:f1e4dcbd-7f51-4354-a83b-cd00ae2a9c38",
+          "status": "completed",
+          "reply_len": 1765,
+          "error": null
+        },
+        "diff_len": 4002,
+        "grade": {
+          "resolved": true,
+          "exit_code": 0,
+          "file_hit": true,
+          "gold_files": [
+            "sklearn/base.py",
+            "sklearn/feature_selection/_base.py"
+          ],
+          "agent_files": [
+            "sklearn/base.py",
+            "sklearn/feature_selection/_base.py"
+          ],
+          "output_tail": "[32m.\u001b[0m\u001b[32m.\u001b[0m\u001b[32m.\u001b[0m\u001b[32m.\u001b[0m\u001b[32m.\u001b[0m\u001b[32m.\u001b[0m\u001b[32m.\u001b[0m\u001b[32m.\u001b[0m\u001b[32m.\u001b[0m\u001b[32m.\u001b[0m\u001b[32m.\u001b[0m\u001b[32m.\u001b[0m\u001b[32m.\u001b[0m\u001b[32m.\u001b[0m\u001b[32m.\u001b[0m\u001b[32m.\u001b[0m\u001b[32m.\u001b[0m\u001b[32m.\u001b[0m\u001b[32m.\u001b[0m\u001b[32m.\u001b[0m\u001b[32m.\u001b[0m\u001b[32m.\u001b[0m\u001b[32m.\u001b[0m\u001b[32m.\u001b[0m\u001b[32m.\u001b[0m\u001b[32m.\u001b[0m\u001b[32m.\u001b[0m\u001b[32m.\u001b[0m\u001b[32m.\u001b[0m\u001b[32m.\u001b[0m\u001b[32m.\u001b[0m\u001b[32m.\u001b[0m\u001b[32m.\u001b[0m\u001b[32m.\u001b[0m\u001b[32m.\u001b[0m\u001b[32m.\u001b[0m\u001b[32m.\u001b[0m\u001b[32m.\u001b[0m\u001b[32m.\u001b[0m\u001b[32m.\u001b[0m\u001b[32m.\u001b[0m\u001b[32m.\u001b[0m\u001b[32m.\u001b[0m\u001b[32m.\u001b[0m\u001b[32m.\u001b[0m\u001b[32m.\u001b[0m\u001b[32m.\u001b[0m\u001b[32m.\u001b[0m\u001b[32m.\u001b[0m\u001b[32m.\u001b[0m\u001b[33m            [100%]\u001b[0m\n\u001b[33m\u001b[32m61 passed\u001b[0m, \u001b[33m\u001b[1m54 warnings\u001b[0m\u001b[33m in 4.54s\u001b[0m\u001b[0m\n\n"
+        }
+      },
+      "arm_b": {
+        "run": {
+          "exit_code": 0,
+          "elapsed_s": 1670.73,
+          "thread_id": "mcp:9d41c233-8f0b-44cc-ae6f-c553b680bdb2",
+          "status": "completed",
+          "reply_len": 2407,
+          "error": null
+        },
+        "diff_len": 9022,
+        "grade": {
+          "resolved": true,
+          "exit_code": 0,
+          "file_hit": true,
+          "gold_files": [
+            "sklearn/base.py",
+            "sklearn/feature_selection/_base.py"
+          ],
+          "agent_files": [
+            "doc/whats_new/v1.3.rst",
+            "sklearn/base.py",
+            "sklearn/feature_selection/_base.py",
+            "sklearn/feature_selection/tests/test_base.py",
+            "sklearn/feature_selection/tests/test_feature_select.py"
+          ],
+          "output_tail": "[32m.\u001b[0m\u001b[32m.\u001b[0m\u001b[32m.\u001b[0m\u001b[32m.\u001b[0m\u001b[32m.\u001b[0m\u001b[32m.\u001b[0m\u001b[32m.\u001b[0m\u001b[32m.\u001b[0m\u001b[32m.\u001b[0m\u001b[32m.\u001b[0m\u001b[32m.\u001b[0m\u001b[32m.\u001b[0m\u001b[32m.\u001b[0m\u001b[32m.\u001b[0m\u001b[32m.\u001b[0m\u001b[32m.\u001b[0m\u001b[32m.\u001b[0m\u001b[32m.\u001b[0m\u001b[32m.\u001b[0m\u001b[32m.\u001b[0m\u001b[32m.\u001b[0m\u001b[32m.\u001b[0m\u001b[32m.\u001b[0m\u001b[32m.\u001b[0m\u001b[32m.\u001b[0m\u001b[32m.\u001b[0m\u001b[32m.\u001b[0m\u001b[32m.\u001b[0m\u001b[32m.\u001b[0m\u001b[32m.\u001b[0m\u001b[32m.\u001b[0m\u001b[32m.\u001b[0m\u001b[32m.\u001b[0m\u001b[32m.\u001b[0m\u001b[32m.\u001b[0m\u001b[32m.\u001b[0m\u001b[32m.\u001b[0m\u001b[32m.\u001b[0m\u001b[32m.\u001b[0m\u001b[32m.\u001b[0m\u001b[32m.\u001b[0m\u001b[32m.\u001b[0m\u001b[32m.\u001b[0m\u001b[32m.\u001b[0m\u001b[32m.\u001b[0m\u001b[32m.\u001b[0m\u001b[32m.\u001b[0m\u001b[32m.\u001b[0m\u001b[32m.\u001b[0m\u001b[32m.\u001b[0m\u001b[33m            [100%]\u001b[0m\n\u001b[33m\u001b[32m61 passed\u001b[0m, \u001b[33m\u001b[1m54 warnings\u001b[0m\u001b[33m in 5.01s\u001b[0m\u001b[0m\n\n"
+        },
+        "prewarm": {
+          "strategy": "KEEP_ORDER",
+          "prompt_tokens": 2566682,
+          "cached_tokens": 0,
+          "cache_hit_pct": 0.0,
+          "cost_usd": 0.25667870000000004
+        },
+        "agent_archivist_calls": [
+          {
+            "strategy": "NO_CHANGE",
+            "input_tokens": 2566775,
+            "cached_tokens": 2566656,
+            "cache_hit_pct": 99.99536383204605,
+            "output_tokens": 13030,
+            "latency_ms": 205477.70865820348,
+            "cost_usd": 0.03219346000000001,
+            "question_preview": "For issue scikit-learn#25102 preserving pandas dtypes in transformer output, identify exact files, symbols, tests, and m"
+          },
+          {
+            "strategy": "KEEP_ORDER",
+            "input_tokens": 4010630,
+            "cached_tokens": 0,
+            "cache_hit_pct": 0.0,
+            "output_tokens": 9260,
+            "latency_ms": 366574.8701626435,
+            "cost_usd": 0.405693,
+            "question_preview": "Review my proposed diff for bugs, edge cases, missed call sites, or regressions"
+          }
+        ]
+      }
+    },
+    {
+      "instance_id": "scikit-learn__scikit-learn-25232",
+      "base_commit": "f7eea978097085a6781a0e92fc14ba7712a52d75",
+      "created_at": "2022-12-24T15:32:44Z",
+      "arm_a": {
+        "run": {
+          "exit_code": 0,
+          "elapsed_s": 672.55,
+          "thread_id": "mcp:87584b79-498f-4357-a779-5e91eecb3e56",
+          "status": "completed",
+          "reply_len": 1147,
+          "error": null
+        },
+        "diff_len": 5051,
+        "grade": {
+          "resolved": true,
+          "exit_code": 0,
+          "file_hit": true,
+          "gold_files": [
+            "sklearn/impute/_iterative.py"
+          ],
+          "agent_files": [
+            "sklearn/impute/_iterative.py",
+            "sklearn/impute/tests/test_impute.py"
+          ],
+          "output_tail": "[32m.\u001b[0m\u001b[32m.\u001b[0m\u001b[32m.\u001b[0m\u001b[32m.\u001b[0m\u001b[32m.\u001b[0m\u001b[32m.\u001b[0m\u001b[32m.\u001b[0m\u001b[32m.\u001b[0m\u001b[32m.\u001b[0m\u001b[32m.\u001b[0m\u001b[32m.\u001b[0m\u001b[32m.\u001b[0m\u001b[32m.\u001b[0m\u001b[32m.\u001b[0m\u001b[32m.\u001b[0m\u001b[32m.\u001b[0m\u001b[32m.\u001b[0m\u001b[32m.\u001b[0m\u001b[32m.\u001b[0m\u001b[32m.\u001b[0m\u001b[32m.\u001b[0m\u001b[32m.\u001b[0m\u001b[32m.\u001b[0m\u001b[32m.\u001b[0m\u001b[32m.\u001b[0m\u001b[32m.\u001b[0m\u001b[32m.\u001b[0m\u001b[32m.\u001b[0m\u001b[32m.\u001b[0m\u001b[32m.\u001b[0m\u001b[32m.\u001b[0m\u001b[32m.\u001b[0m\u001b[32m.\u001b[0m\u001b[32m.\u001b[0m\u001b[32m.\u001b[0m\u001b[32m.\u001b[0m\u001b[32m.\u001b[0m\u001b[32m.\u001b[0m\u001b[32m.\u001b[0m\u001b[32m.\u001b[0m\u001b[32m.\u001b[0m\u001b[33m [ 99%]\n\u001b[0m\u001b[32m.\u001b[0m\u001b[33m                                                                        [100%]\u001b[0m\n\u001b[33m\u001b[32m217 passed\u001b[0m, \u001b[33m\u001b[1m211 warnings\u001b[0m\u001b[33m in 26.50s\u001b[0m\u001b[0m\n\n"
+        }
+      },
+      "arm_b": {
+        "run": {
+          "exit_code": 124,
+          "elapsed_s": 1902.31,
+          "thread_id": "mcp:39f03029-3819-47b4-9d1a-476a782da403",
+          "status": "running",
+          "reply_len": 0,
+          "error": "t3 wait timeout after 1800s (final status=running)"
+        },
+        "diff_len": 5621,
+        "grade": {
+          "resolved": true,
+          "exit_code": 0,
+          "file_hit": true,
+          "gold_files": [
+            "sklearn/impute/_iterative.py"
+          ],
+          "agent_files": [
+            "doc/whats_new/v1.3.rst",
+            "sklearn/impute/_iterative.py",
+            "sklearn/impute/tests/test_impute.py"
+          ],
+          "output_tail": "[32m.\u001b[0m\u001b[32m.\u001b[0m\u001b[32m.\u001b[0m\u001b[32m.\u001b[0m\u001b[32m.\u001b[0m\u001b[32m.\u001b[0m\u001b[32m.\u001b[0m\u001b[32m.\u001b[0m\u001b[32m.\u001b[0m\u001b[32m.\u001b[0m\u001b[32m.\u001b[0m\u001b[32m.\u001b[0m\u001b[32m.\u001b[0m\u001b[32m.\u001b[0m\u001b[32m.\u001b[0m\u001b[32m.\u001b[0m\u001b[32m.\u001b[0m\u001b[32m.\u001b[0m\u001b[32m.\u001b[0m\u001b[32m.\u001b[0m\u001b[32m.\u001b[0m\u001b[32m.\u001b[0m\u001b[32m.\u001b[0m\u001b[32m.\u001b[0m\u001b[32m.\u001b[0m\u001b[32m.\u001b[0m\u001b[32m.\u001b[0m\u001b[32m.\u001b[0m\u001b[32m.\u001b[0m\u001b[32m.\u001b[0m\u001b[32m.\u001b[0m\u001b[32m.\u001b[0m\u001b[32m.\u001b[0m\u001b[32m.\u001b[0m\u001b[32m.\u001b[0m\u001b[32m.\u001b[0m\u001b[32m.\u001b[0m\u001b[32m.\u001b[0m\u001b[32m.\u001b[0m\u001b[32m.\u001b[0m\u001b[32m.\u001b[0m\u001b[33m [ 99%]\n\u001b[0m\u001b[32m.\u001b[0m\u001b[33m                                                                        [100%]\u001b[0m\n\u001b[33m\u001b[32m217 passed\u001b[0m, \u001b[33m\u001b[1m210 warnings\u001b[0m\u001b[33m in 17.92s\u001b[0m\u001b[0m\n\n"
+        },
+        "prewarm": {
+          "strategy": "KEEP_ORDER",
+          "prompt_tokens": 2558384,
+          "cached_tokens": 0,
+          "cache_hit_pct": 0.0,
+          "cost_usd": 0.25585240000000004
+        },
+        "agent_archivist_calls": [
+          {
+            "strategy": "NO_CHANGE",
+            "input_tokens": 2558476,
+            "cached_tokens": 2558336,
+            "cache_hit_pct": 99.9945279924455,
+            "output_tokens": 9318,
+            "latency_ms": 166763.05996626616,
+            "cost_usd": 0.03025636,
+            "question_preview": "Where is IterativeImputer implemented and tested, how does initial_strategy='constant' initialize missing values, and wh"
+          },
+          {
+            "strategy": "APPEND_DELTA",
+            "input_tokens": 2592942,
+            "cached_tokens": 2558464,
+            "cache_hit_pct": 98.67031348946486,
+            "output_tokens": 1823,
+            "latency_ms": 37195.87494339794,
+            "cost_usd": 0.02994394,
+            "question_preview": "Review my proposed diff for bugs, edge cases, missed call sites, or regressions"
+          },
+          {
+            "strategy": "APPEND_DELTA",
+            "input_tokens": 2620565,
+            "cached_tokens": 2592896,
+            "cache_hit_pct": 98.94415898861504,
+            "output_tokens": 6821,
+            "latency_ms": 117414.47691246867,
+            "cost_usd": 0.03210636,
+            "question_preview": "Review my proposed diff for bugs, edge cases, missed call sites, or regressions"
+          }
+        ]
+      }
+    },
+    {
+      "instance_id": "scikit-learn__scikit-learn-25747",
+      "base_commit": "2c867b8f822eb7a684f0d5c4359e4426e1c9cfe0",
+      "created_at": "2023-03-02T20:38:47Z",
+      "arm_a": {
+        "run": {
+          "exit_code": 0,
+          "elapsed_s": 123.56,
+          "thread_id": "mcp:35abd868-5616-4157-8f41-9f29ce2b13c1",
+          "status": "completed",
+          "reply_len": 1292,
+          "error": null
+        },
+        "diff_len": 2474,
+        "grade": {
+          "resolved": true,
+          "exit_code": 0,
+          "file_hit": true,
+          "gold_files": [
+            "sklearn/utils/_set_output.py"
+          ],
+          "agent_files": [
+            "sklearn/utils/_set_output.py",
+            "sklearn/utils/tests/test_set_output.py"
+          ],
+          "output_tail": "\u001b[32m.\u001b[0m\u001b[32m.\u001b[0m\u001b[32m.\u001b[0m\u001b[32m.\u001b[0m\u001b[32m.\u001b[0m\u001b[32m.\u001b[0m\u001b[32m.\u001b[0m\u001b[32m.\u001b[0m\u001b[32m.\u001b[0m\u001b[32m.\u001b[0m\u001b[32m.\u001b[0m\u001b[32m.\u001b[0m\u001b[32m.\u001b[0m\u001b[32m.\u001b[0m\u001b[32m.\u001b[0m\u001b[32m                                                          [100%]\u001b[0m\n\u001b[32m\u001b[32m\u001b[1m15 passed\u001b[0m\u001b[32m in 0.59s\u001b[0m\u001b[0m\n\n"
+        }
+      },
+      "arm_b": {
+        "run": {
+          "exit_code": 0,
+          "elapsed_s": 507.76,
+          "thread_id": "mcp:62566ea5-235b-4480-b760-aef9ad122f1b",
+          "status": "completed",
+          "reply_len": 1489,
+          "error": null
+        },
+        "diff_len": 3173,
+        "grade": {
+          "resolved": true,
+          "exit_code": 0,
+          "file_hit": true,
+          "gold_files": [
+            "sklearn/utils/_set_output.py"
+          ],
+          "agent_files": [
+            "sklearn/utils/_set_output.py",
+            "sklearn/utils/tests/test_set_output.py"
+          ],
+          "output_tail": "\u001b[32m.\u001b[0m\u001b[32m.\u001b[0m\u001b[32m.\u001b[0m\u001b[32m.\u001b[0m\u001b[32m.\u001b[0m\u001b[32m.\u001b[0m\u001b[32m.\u001b[0m\u001b[32m.\u001b[0m\u001b[32m.\u001b[0m\u001b[32m.\u001b[0m\u001b[32m.\u001b[0m\u001b[32m.\u001b[0m\u001b[32m.\u001b[0m\u001b[32m.\u001b[0m\u001b[32m.\u001b[0m\u001b[32m                                                          [100%]\u001b[0m\n\u001b[32m\u001b[32m\u001b[1m15 passed\u001b[0m\u001b[32m in 0.56s\u001b[0m\u001b[0m\n\n"
+        },
+        "prewarm": {
+          "strategy": "KEEP_ORDER",
+          "prompt_tokens": 2572782,
+          "cached_tokens": 0,
+          "cache_hit_pct": 0.0,
+          "cost_usd": 0.2572897
+        },
+        "agent_archivist_calls": [
+          {
+            "strategy": "NO_CHANGE",
+            "input_tokens": 2572879,
+            "cached_tokens": 2572672,
+            "cache_hit_pct": 99.9919545380875,
+            "output_tokens": 7723,
+            "latency_ms": 126632.22974352539,
+            "cost_usd": 0.029608920000000004,
+            "question_preview": "For scikit-learn issue 25747: why does transform_output='pandas' fail for a FeatureUnion transformer whose output change"
+          },
+          {
+            "strategy": "APPEND_DELTA",
+            "input_tokens": 2585824,
+            "cached_tokens": 2572800,
+            "cache_hit_pct": 99.49633076342396,
+            "output_tokens": 2200,
+            "latency_ms": 40502.79702898115,
+            "cost_usd": 0.028130400000000003,
+            "question_preview": "Review my proposed diff for bugs, edge cases, missed call sites, or regressions"
+          }
+        ]
+      }
+    },
+    {
+      "instance_id": "scikit-learn__scikit-learn-25931",
+      "base_commit": "e3d1f9ac39e4bf0f31430e779acc50fb05fe1b64",
+      "created_at": "2023-03-22T00:34:47Z",
+      "arm_a": {
+        "run": {
+          "exit_code": 0,
+          "elapsed_s": 1118.43,
+          "thread_id": "mcp:b1e1b663-4aff-48e0-abc6-56b9eb1e82d5",
+          "status": "completed",
+          "reply_len": 1631,
+          "error": null
+        },
+        "diff_len": 2828,
+        "grade": {
+          "resolved": true,
+          "exit_code": 0,
+          "file_hit": true,
+          "gold_files": [
+            "sklearn/ensemble/_iforest.py"
+          ],
+          "agent_files": [
+            "sklearn/ensemble/_iforest.py",
+            "sklearn/ensemble/tests/test_iforest.py"
+          ],
+          "output_tail": "\u001b[32m.\u001b[0m\u001b[32m.\u001b[0m\u001b[32m.\u001b[0m\u001b[32m.\u001b[0m\u001b[32m.\u001b[0m\u001b[32m.\u001b[0m\u001b[32m.\u001b[0m\u001b[32m.\u001b[0m\u001b[32m.\u001b[0m\u001b[32m.\u001b[0m\u001b[32m.\u001b[0m\u001b[32m.\u001b[0m\u001b[32m.\u001b[0m\u001b[32m.\u001b[0m\u001b[32m.\u001b[0m\u001b[32m.\u001b[0m\u001b[32m.\u001b[0m\u001b[32m.\u001b[0m\u001b[32m.\u001b[0m\u001b[32m.\u001b[0m\u001b[32m.\u001b[0m\u001b[32m.\u001b[0m\u001b[32m                                                   [100%]\u001b[0m\n\u001b[33m\u001b[32m22 passed\u001b[0m, \u001b[33m\u001b[1m3 warnings\u001b[0m\u001b[33m in 10.01s\u001b[0m\u001b[0m\n\n"
+        }
+      },
+      "arm_b": {
+        "run": {
+          "exit_code": 0,
+          "elapsed_s": 1551.07,
+          "thread_id": "mcp:908b0ce2-b39f-49ea-a5ba-e5960cf1dbf9",
+          "status": "completed",
+          "reply_len": 1121,
+          "error": null
+        },
+        "diff_len": 2699,
+        "grade": {
+          "resolved": true,
+          "exit_code": 0,
+          "file_hit": true,
+          "gold_files": [
+            "sklearn/ensemble/_iforest.py"
+          ],
+          "agent_files": [
+            "sklearn/ensemble/_iforest.py",
+            "sklearn/ensemble/tests/test_iforest.py"
+          ],
+          "output_tail": "\u001b[32m.\u001b[0m\u001b[32m.\u001b[0m\u001b[32m.\u001b[0m\u001b[32m.\u001b[0m\u001b[32m.\u001b[0m\u001b[32m.\u001b[0m\u001b[32m.\u001b[0m\u001b[32m.\u001b[0m\u001b[32m.\u001b[0m\u001b[32m.\u001b[0m\u001b[32m.\u001b[0m\u001b[32m.\u001b[0m\u001b[32m.\u001b[0m\u001b[32m.\u001b[0m\u001b[32m.\u001b[0m\u001b[32m.\u001b[0m\u001b[32m.\u001b[0m\u001b[32m.\u001b[0m\u001b[32m.\u001b[0m\u001b[32m.\u001b[0m\u001b[32m.\u001b[0m\u001b[32m.\u001b[0m\u001b[32m                                                   [100%]\u001b[0m\n\u001b[33m\u001b[32m22 passed\u001b[0m, \u001b[33m\u001b[1m3 warnings\u001b[0m\u001b[33m in 8.91s\u001b[0m\u001b[0m\n\n"
+        },
+        "prewarm": {
+          "strategy": "KEEP_ORDER",
+          "prompt_tokens": 2586931,
+          "cached_tokens": 0,
+          "cache_hit_pct": 0.0,
+          "cost_usd": 0.2586951
+        },
+        "agent_archivist_calls": [
+          {
+            "strategy": "NO_CHANGE",
+            "input_tokens": 2587016,
+            "cached_tokens": 2586880,
+            "cache_hit_pct": 99.99474297801018,
+            "output_tokens": 10152,
+            "latency_ms": 153025.28724540025,
+            "cost_usd": 0.030958399999999997,
+            "question_preview": "For scikit-learn issue 25931, identify the exact root cause and minimal production-source fix location: why IsolationFor"
+          },
+          {
+            "strategy": "REORDER",
+            "input_tokens": 4064274,
+            "cached_tokens": 0,
+            "cache_hit_pct": 0.0,
+            "output_tokens": 4770,
+            "latency_ms": 221771.8772124499,
+            "cost_usd": 0.4088124000000001,
+            "question_preview": "Review my proposed diff for bugs, edge cases, missed call sites, or regressions"
+          }
+        ]
+      }
+    },
+    {
+      "instance_id": "scikit-learn__scikit-learn-25973",
+      "base_commit": "10dbc142bd17ccf7bd38eec2ac04b52ce0d1009e",
+      "created_at": "2023-03-25T13:27:07Z",
+      "arm_a": {
+        "run": {
+          "exit_code": 0,
+          "elapsed_s": 1196.12,
+          "thread_id": "mcp:223aa62d-65ec-4b37-8f67-9d4eaf7f05da",
+          "status": "completed"
+        },
+        "diff_len": 4253,
+        "grade": {
+          "resolved": true,
+          "exit_code": 0,
+          "file_hit": true,
+          "gold_files": [
+            "sklearn/feature_selection/_sequential.py"
+          ],
+          "agent_files": [
+            "sklearn/feature_selection/_sequential.py",
+            "sklearn/feature_selection/tests/test_sequential.py"
+          ],
+          "output_tail": "[0m\u001b[32m.\u001b[0m\u001b[32m.\u001b[0m\u001b[32m.\u001b[0m\u001b[32m.\u001b[0m\u001b[32m.\u001b[0m\u001b[32m.\u001b[0m\u001b[32m.\u001b[0m\u001b[32m.\u001b[0m\u001b[32m.\u001b[0m\u001b[32m.\u001b[0m\u001b[32m.\u001b[0m\u001b[32m.\u001b[0m\u001b[32m.\u001b[0m\u001b[32m.\u001b[0m\u001b[32m.\u001b[0m\u001b[32m.\u001b[0m\u001b[32m.\u001b[0m\u001b[32m.\u001b[0m\u001b[32m.\u001b[0m\u001b[32m.\u001b[0m\u001b[32m.\u001b[0m\u001b[32m.\u001b[0m\u001b[32m.\u001b[0m\u001b[32m.\u001b[0m\u001b[32m.\u001b[0m\u001b[32m.\u001b[0m\u001b[32m.\u001b[0m\u001b[32m.\u001b[0m\u001b[32m.\u001b[0m\u001b[32m.\u001b[0m\u001b[32m.\u001b[0m\u001b[32m.\u001b[0m\u001b[32m.\u001b[0m\u001b[32m.\u001b[0m\u001b[32m.\u001b[0m\u001b[32m.\u001b[0m\u001b[32m.\u001b[0m\u001b[32m.\u001b[0m\u001b[32m.\u001b[0m\u001b[32m.\u001b[0m\u001b[32m.\u001b[0m\u001b[32m.\u001b[0m\u001b[32m.\u001b[0m\u001b[32m [ 98%]\n\u001b[0m\u001b[32m.\u001b[0m\u001b[32m                                                                        [100%]\u001b[0m\n\u001b[32m\u001b[32m\u001b[1m73 passed\u001b[0m\u001b[32m in 11.82s\u001b[0m\u001b[0m\n\n"
+        }
+      },
+      "arm_b": {
+        "run": {
+          "exit_code": 0,
+          "elapsed_s": 1035.55,
+          "thread_id": "mcp:91bc7a5b-2667-4832-8f1d-0c44611e893c",
+          "status": "completed"
+        },
+        "diff_len": 4781,
+        "grade": {
+          "resolved": true,
+          "exit_code": 0,
+          "file_hit": true,
+          "gold_files": [
+            "sklearn/feature_selection/_sequential.py"
+          ],
+          "agent_files": [
+            "doc/whats_new/v1.3.rst",
+            "sklearn/feature_selection/_sequential.py",
+            "sklearn/feature_selection/tests/test_sequential.py"
+          ],
+          "output_tail": "[0m\u001b[32m.\u001b[0m\u001b[32m.\u001b[0m\u001b[32m.\u001b[0m\u001b[32m.\u001b[0m\u001b[32m.\u001b[0m\u001b[32m.\u001b[0m\u001b[32m.\u001b[0m\u001b[32m.\u001b[0m\u001b[32m.\u001b[0m\u001b[32m.\u001b[0m\u001b[32m.\u001b[0m\u001b[32m.\u001b[0m\u001b[32m.\u001b[0m\u001b[32m.\u001b[0m\u001b[32m.\u001b[0m\u001b[32m.\u001b[0m\u001b[32m.\u001b[0m\u001b[32m.\u001b[0m\u001b[32m.\u001b[0m\u001b[32m.\u001b[0m\u001b[32m.\u001b[0m\u001b[32m.\u001b[0m\u001b[32m.\u001b[0m\u001b[32m.\u001b[0m\u001b[32m.\u001b[0m\u001b[32m.\u001b[0m\u001b[32m.\u001b[0m\u001b[32m.\u001b[0m\u001b[32m.\u001b[0m\u001b[32m.\u001b[0m\u001b[32m.\u001b[0m\u001b[32m.\u001b[0m\u001b[32m.\u001b[0m\u001b[32m.\u001b[0m\u001b[32m.\u001b[0m\u001b[32m.\u001b[0m\u001b[32m.\u001b[0m\u001b[32m.\u001b[0m\u001b[32m.\u001b[0m\u001b[32m.\u001b[0m\u001b[32m.\u001b[0m\u001b[32m.\u001b[0m\u001b[32m.\u001b[0m\u001b[32m [ 98%]\n\u001b[0m\u001b[32m.\u001b[0m\u001b[32m                                                                        [100%]\u001b[0m\n\u001b[32m\u001b[32m\u001b[1m73 passed\u001b[0m\u001b[32m in 11.08s\u001b[0m\u001b[0m\n\n"
+        },
+        "prewarm": {
+          "strategy": "KEEP_ORDER",
+          "prompt_tokens": 2590970,
+          "cached_tokens": 0,
+          "cache_hit_pct": 0.0,
+          "cost_usd": 0.259099
+        },
+        "agent_archivist_calls": [
+          {
+            "strategy": "NO_CHANGE",
+            "input_tokens": 2591040,
+            "cached_tokens": 2590848,
+            "cache_hit_pct": 99.99258984809188,
+            "output_tokens": 2257,
+            "latency_ms": 45470.89266590774,
+            "cost_usd": 0.027056180000000003,
+            "question_preview": "What is the root cause of SequentialFeatureSelector failing when cv is an iterable/generator of splits, which file and s"
+          },
+          {
+            "strategy": "KEEP_ORDER",
+            "input_tokens": 3930119,
+            "cached_tokens": 0,
+            "cache_hit_pct": 0.0,
+            "output_tokens": 7730,
+            "latency_ms": 198170.19010148942,
+            "cost_usd": 0.39687690000000003,
+            "question_preview": "Review my proposed diff for bugs, edge cases, missed call sites, or regressions"
+          }
+        ]
+      }
+    },
+    {
+      "instance_id": "scikit-learn__scikit-learn-26194",
+      "base_commit": "e886ce4e1444c61b865e7839c9cff5464ee20ace",
+      "created_at": "2023-04-17T16:33:08Z",
+      "arm_a": {
+        "run": {
+          "exit_code": 0,
+          "elapsed_s": 898.94,
+          "thread_id": "mcp:8bd3782a-c06a-4975-add5-341ddd3bcfad",
+          "status": "completed",
+          "reply_len": 939,
+          "error": null
+        },
+        "diff_len": 3534,
+        "grade": {
+          "resolved": true,
+          "exit_code": 0,
+          "file_hit": true,
+          "gold_files": [
+            "sklearn/metrics/_ranking.py"
+          ],
+          "agent_files": [
+            "sklearn/metrics/_ranking.py",
+            "sklearn/metrics/tests/test_ranking.py"
+          ],
+          "output_tail": "[32m.\u001b[0m\u001b[32m.\u001b[0m\u001b[32m.\u001b[0m\u001b[32m.\u001b[0m\u001b[32m.\u001b[0m\u001b[32m.\u001b[0m\u001b[32m.\u001b[0m\u001b[32m.\u001b[0m\u001b[32m.\u001b[0m\u001b[32m.\u001b[0m\u001b[32m.\u001b[0m\u001b[32m.\u001b[0m\u001b[32m.\u001b[0m\u001b[32m.\u001b[0m\u001b[32m.\u001b[0m\u001b[32m.\u001b[0m\u001b[32m.\u001b[0m\u001b[32m.\u001b[0m\u001b[32m.\u001b[0m\u001b[32m.\u001b[0m\u001b[32m.\u001b[0m\u001b[32m.\u001b[0m\u001b[32m.\u001b[0m\u001b[32m.\u001b[0m\u001b[32m.\u001b[0m\u001b[32m.\u001b[0m\u001b[32m.\u001b[0m\u001b[32m.\u001b[0m\u001b[32m.\u001b[0m\u001b[32m.\u001b[0m\u001b[32m.\u001b[0m\u001b[32m.\u001b[0m\u001b[32m.\u001b[0m\u001b[32m.\u001b[0m\u001b[32m.\u001b[0m\u001b[32m.\u001b[0m\u001b[32m.\u001b[0m\u001b[32m.\u001b[0m\u001b[32m.\u001b[0m\u001b[32m.\u001b[0m\u001b[32m.\u001b[0m\u001b[32m.\u001b[0m\u001b[32m.\u001b[0m\u001b[32m.\u001b[0m\u001b[32m.\u001b[0m\u001b[32m.\u001b[0m\u001b[32m.\u001b[0m\u001b[32m.\u001b[0m\u001b[32m.\u001b[0m\u001b[32m.\u001b[0m\u001b[33m            [100%]\u001b[0m\n\u001b[33m\u001b[32m205 passed\u001b[0m, \u001b[33m\u001b[1m3 warnings\u001b[0m\u001b[33m in 4.04s\u001b[0m\u001b[0m\n\n"
+        }
+      },
+      "arm_b": {
+        "run": {
+          "exit_code": 0,
+          "elapsed_s": 1748.57,
+          "thread_id": "mcp:de776a9d-bca9-4b50-9f76-3436cadfa781",
+          "status": "completed",
+          "reply_len": 1432,
+          "error": null
+        },
+        "diff_len": 4731,
+        "grade": {
+          "resolved": true,
+          "exit_code": 0,
+          "file_hit": true,
+          "gold_files": [
+            "sklearn/metrics/_ranking.py"
+          ],
+          "agent_files": [
+            "doc/modules/model_evaluation.rst",
+            "doc/whats_new/v1.3.rst",
+            "sklearn/metrics/_ranking.py",
+            "sklearn/metrics/tests/test_ranking.py"
+          ],
+          "output_tail": "[32m.\u001b[0m\u001b[32m.\u001b[0m\u001b[32m.\u001b[0m\u001b[32m.\u001b[0m\u001b[32m.\u001b[0m\u001b[32m.\u001b[0m\u001b[32m.\u001b[0m\u001b[32m.\u001b[0m\u001b[32m.\u001b[0m\u001b[32m.\u001b[0m\u001b[32m.\u001b[0m\u001b[32m.\u001b[0m\u001b[32m.\u001b[0m\u001b[32m.\u001b[0m\u001b[32m.\u001b[0m\u001b[32m.\u001b[0m\u001b[32m.\u001b[0m\u001b[32m.\u001b[0m\u001b[32m.\u001b[0m\u001b[32m.\u001b[0m\u001b[32m.\u001b[0m\u001b[32m.\u001b[0m\u001b[32m.\u001b[0m\u001b[32m.\u001b[0m\u001b[32m.\u001b[0m\u001b[32m.\u001b[0m\u001b[32m.\u001b[0m\u001b[32m.\u001b[0m\u001b[32m.\u001b[0m\u001b[32m.\u001b[0m\u001b[32m.\u001b[0m\u001b[32m.\u001b[0m\u001b[32m.\u001b[0m\u001b[32m.\u001b[0m\u001b[32m.\u001b[0m\u001b[32m.\u001b[0m\u001b[32m.\u001b[0m\u001b[32m.\u001b[0m\u001b[32m.\u001b[0m\u001b[32m.\u001b[0m\u001b[32m.\u001b[0m\u001b[32m.\u001b[0m\u001b[32m.\u001b[0m\u001b[32m.\u001b[0m\u001b[32m.\u001b[0m\u001b[32m.\u001b[0m\u001b[32m.\u001b[0m\u001b[32m.\u001b[0m\u001b[32m.\u001b[0m\u001b[32m.\u001b[0m\u001b[33m            [100%]\u001b[0m\n\u001b[33m\u001b[32m205 passed\u001b[0m, \u001b[33m\u001b[1m3 warnings\u001b[0m\u001b[33m in 3.40s\u001b[0m\u001b[0m\n\n"
+        },
+        "prewarm": {
+          "strategy": "KEEP_ORDER",
+          "prompt_tokens": 2604102,
+          "cached_tokens": 0,
+          "cache_hit_pct": 0.0,
+          "cost_usd": 0.26042020000000005
+        },
+        "agent_archivist_calls": [
+          {
+            "strategy": "NO_CHANGE",
+            "input_tokens": 2604189,
+            "cached_tokens": 2604032,
+            "cache_hit_pct": 99.99397125170255,
+            "output_tokens": 3015,
+            "latency_ms": 63306.839101947844,
+            "cost_usd": 0.027563519999999998,
+            "question_preview": "Where exactly is the roc_curve threshold padding implemented, what invariant should hold for probability-like y_score in"
+          },
+          {
+            "strategy": "KEEP_ORDER",
+            "input_tokens": 3970678,
+            "cached_tokens": 0,
+            "cache_hit_pct": 0.0,
+            "output_tokens": 5918,
+            "latency_ms": 205358.54065790772,
+            "cost_usd": 0.4000268,
+            "question_preview": "Review my proposed diff for bugs, edge cases, missed call sites, or regressions"
+          }
+        ]
+      }
+    },
+    {
+      "instance_id": "scikit-learn__scikit-learn-26323",
+      "base_commit": "586f4318ffcdfbd9a1093f35ad43e81983740b66",
+      "created_at": "2023-05-04T11:55:50Z",
+      "arm_a": {
+        "run": {
+          "exit_code": 0,
+          "elapsed_s": 1094.29,
+          "thread_id": "mcp:073f7e12-8d0c-4dd1-96f6-136016717f6f",
+          "status": "completed",
+          "reply_len": 1120,
+          "error": null
+        },
+        "diff_len": 1999,
+        "grade": {
+          "resolved": true,
+          "exit_code": 0,
+          "file_hit": true,
+          "gold_files": [
+            "sklearn/compose/_column_transformer.py"
+          ],
+          "agent_files": [
+            "sklearn/compose/_column_transformer.py",
+            "sklearn/compose/tests/test_column_transformer.py"
+          ],
+          "output_tail": "2m.\u001b[0m\u001b[32m.\u001b[0m\u001b[32m.\u001b[0m\u001b[32m.\u001b[0m\u001b[32m [ 76%]\n\u001b[0m\u001b[32m.\u001b[0m\u001b[32m.\u001b[0m\u001b[32m.\u001b[0m\u001b[32m.\u001b[0m\u001b[32m.\u001b[0m\u001b[32m.\u001b[0m\u001b[32m.\u001b[0m\u001b[32m.\u001b[0m\u001b[32m.\u001b[0m\u001b[32m.\u001b[0m\u001b[32m.\u001b[0m\u001b[32m.\u001b[0m\u001b[32m.\u001b[0m\u001b[32m.\u001b[0m\u001b[32m.\u001b[0m\u001b[32m.\u001b[0m\u001b[32m.\u001b[0m\u001b[32m.\u001b[0m\u001b[32m.\u001b[0m\u001b[32m.\u001b[0m\u001b[32m.\u001b[0m\u001b[32m.\u001b[0m\u001b[32m.\u001b[0m\u001b[32m.\u001b[0m\u001b[32m.\u001b[0m\u001b[32m.\u001b[0m\u001b[32m.\u001b[0m\u001b[32m.\u001b[0m\u001b[32m.\u001b[0m\u001b[32m.\u001b[0m\u001b[32m.\u001b[0m\u001b[32m.\u001b[0m\u001b[32m.\u001b[0m\u001b[32m.\u001b[0m\u001b[32m.\u001b[0m\u001b[32m.\u001b[0m\u001b[32m.\u001b[0m\u001b[32m.\u001b[0m\u001b[32m.\u001b[0m\u001b[32m.\u001b[0m\u001b[32m.\u001b[0m\u001b[32m.\u001b[0m\u001b[32m.\u001b[0m\u001b[32m.\u001b[0m\u001b[32m.\u001b[0m\u001b[32m                            [100%]\u001b[0m\n\u001b[32m\u001b[32m\u001b[1m189 passed\u001b[0m\u001b[32m in 3.02s\u001b[0m\u001b[0m\n\n"
+        }
+      },
+      "arm_b": {
+        "run": {
+          "exit_code": 0,
+          "elapsed_s": 1606.96,
+          "thread_id": "mcp:a67d1a95-9ef0-400d-a167-85d6634018da",
+          "status": "completed",
+          "reply_len": 1213,
+          "error": null
+        },
+        "diff_len": 2688,
+        "grade": {
+          "resolved": true,
+          "exit_code": 0,
+          "file_hit": true,
+          "gold_files": [
+            "sklearn/compose/_column_transformer.py"
+          ],
+          "agent_files": [
+            "sklearn/compose/_column_transformer.py",
+            "sklearn/compose/tests/test_column_transformer.py"
+          ],
+          "output_tail": "2m.\u001b[0m\u001b[32m.\u001b[0m\u001b[32m.\u001b[0m\u001b[32m.\u001b[0m\u001b[32m [ 76%]\n\u001b[0m\u001b[32m.\u001b[0m\u001b[32m.\u001b[0m\u001b[32m.\u001b[0m\u001b[32m.\u001b[0m\u001b[32m.\u001b[0m\u001b[32m.\u001b[0m\u001b[32m.\u001b[0m\u001b[32m.\u001b[0m\u001b[32m.\u001b[0m\u001b[32m.\u001b[0m\u001b[32m.\u001b[0m\u001b[32m.\u001b[0m\u001b[32m.\u001b[0m\u001b[32m.\u001b[0m\u001b[32m.\u001b[0m\u001b[32m.\u001b[0m\u001b[32m.\u001b[0m\u001b[32m.\u001b[0m\u001b[32m.\u001b[0m\u001b[32m.\u001b[0m\u001b[32m.\u001b[0m\u001b[32m.\u001b[0m\u001b[32m.\u001b[0m\u001b[32m.\u001b[0m\u001b[32m.\u001b[0m\u001b[32m.\u001b[0m\u001b[32m.\u001b[0m\u001b[32m.\u001b[0m\u001b[32m.\u001b[0m\u001b[32m.\u001b[0m\u001b[32m.\u001b[0m\u001b[32m.\u001b[0m\u001b[32m.\u001b[0m\u001b[32m.\u001b[0m\u001b[32m.\u001b[0m\u001b[32m.\u001b[0m\u001b[32m.\u001b[0m\u001b[32m.\u001b[0m\u001b[32m.\u001b[0m\u001b[32m.\u001b[0m\u001b[32m.\u001b[0m\u001b[32m.\u001b[0m\u001b[32m.\u001b[0m\u001b[32m.\u001b[0m\u001b[32m.\u001b[0m\u001b[32m                            [100%]\u001b[0m\n\u001b[32m\u001b[32m\u001b[1m189 passed\u001b[0m\u001b[32m in 3.17s\u001b[0m\u001b[0m\n\n"
+        },
+        "prewarm": {
+          "strategy": "KEEP_ORDER",
+          "prompt_tokens": 2654779,
+          "cached_tokens": 0,
+          "cache_hit_pct": 0.0,
+          "cost_usd": 0.26547990000000005
+        },
+        "agent_archivist_calls": [
+          {
+            "strategy": "NO_CHANGE",
+            "input_tokens": 2654861,
+            "cached_tokens": 2654720,
+            "cache_hit_pct": 99.99468898748371,
+            "output_tokens": 17273,
+            "latency_ms": 242059.75696071982,
+            "cost_usd": 0.0351978,
+            "question_preview": "In sklearn.compose.ColumnTransformer, why does set_output(transform='pandas') fail to propagate the pandas output config"
+          },
+          {
+            "strategy": "REORDER",
+            "input_tokens": 4049067,
+            "cached_tokens": 0,
+            "cache_hit_pct": 0.0,
+            "output_tokens": 2641,
+            "latency_ms": 105320.48922777176,
+            "cost_usd": 0.4062272,
+            "question_preview": "Review my proposed diff for bugs, edge cases, missed call sites, or regressions. Focus on whether explicitly configuring"
+          }
+        ]
+      }
+    }
+  ]
+}

@@ -166,7 +166,7 @@ class SubQClient:
         *,
         base_url: str = DEFAULT_BASE_URL,
         model: str = DEFAULT_MODEL,
-        timeout: float = 120.0,
+        timeout: float = 300.0,
         max_retries: int = 4,
         backoff_base: float = 0.5,
         client: httpx.Client | None = None,
@@ -232,6 +232,49 @@ class SubQClient:
                     continue
                 raise SubQAPIError(f"SubQ API transport failure: {self._redact(exc)}") from exc
 
+    def _request_stream_responses(self, path: str, json_payload: dict[str, Any]) -> dict[str, Any]:
+        """Execute POST /responses over SSE stream to survive >100s cold 1M-4M prefills."""
+        stream_payload = dict(json_payload)
+        stream_payload["stream"] = True
+        attempts = self.max_retries + 1
+        for attempt in range(attempts):
+            started = time.perf_counter()
+            try:
+                with self.client.stream("POST", path, json=stream_payload, headers=self._headers()) as response:
+                    if response.status_code in RETRYABLE_STATUSES and attempt < attempts - 1:
+                        response.read()
+                        self._sleep_before_retry(attempt, response=response)
+                        continue
+                    if response.status_code >= 400:
+                        detail = self._redact(response.read().decode("utf-8", errors="replace")[:500])
+                        raise SubQAPIError(f"SubQ API HTTP {response.status_code}: {detail}")
+                    completed_payload: dict[str, Any] | None = None
+                    for line in response.iter_lines():
+                        if not line or not line.startswith("data:"):
+                            continue
+                        raw_data = line[5:].strip()
+                        if not raw_data or raw_data == "[DONE]":
+                            continue
+                        try:
+                            event = json.loads(raw_data)
+                        except json.JSONDecodeError:
+                            continue
+                        etype = event.get("type")
+                        if etype in {"response.completed", "response.incomplete", "response.failed"}:
+                            resp_obj = event.get("response")
+                            if isinstance(resp_obj, dict):
+                                completed_payload = resp_obj
+                    if completed_payload is None:
+                        raise SubQAPIError("SubQ SSE stream ended without a terminal response event")
+                    completed_payload["_latency_ms"] = (time.perf_counter() - started) * 1000.0
+                    return completed_payload
+            except (httpx.TimeoutException, httpx.TransportError) as exc:
+                if attempt < attempts - 1:
+                    self._sleep_before_retry(attempt)
+                    continue
+                raise SubQAPIError(f"SubQ API transport failure: {self._redact(exc)}") from exc
+        raise SubQAPIError("SubQ API streaming request exhausted retries")
+
     def _sleep_before_retry(self, attempt: int, *, response: httpx.Response | None = None) -> None:
         computed = self.backoff_base * (2**attempt) + random.uniform(0.0, self.backoff_base / 2)
         server_delay = _retry_after_seconds(response) if response is not None and response.status_code == 429 else 0.0
@@ -282,7 +325,19 @@ class SubQClient:
         # through a caller's extra mapping by mistake.
         payload.pop("temperature", None)
 
-        raw = self._request("POST", "/responses", payload)
+        # Use SSE streaming for large (>500K-char) payloads or when SUBQ_STREAM_RESPONSES=1
+        # so HTTP 200 headers arrive immediately instead of timing out idle on 1M-4M prefills.
+        use_stream = (
+            payload.get("stream") is not False
+            and (
+                os.environ.get("SUBQ_STREAM_RESPONSES") == "1"
+                or (isinstance(input_text, str) and len(input_text) > 500_000)
+            )
+        )
+        if use_stream:
+            raw = self._request_stream_responses("/responses", payload)
+        else:
+            raw = self._request("POST", "/responses", payload)
         return self._normalize_response(raw, endpoint="responses", update_session=payload.get("store") is not False)
 
     def create_chat_completion(
